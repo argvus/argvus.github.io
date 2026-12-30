@@ -1,0 +1,1087 @@
+<!DOCTYPE html><html lang="zh-CN" dir="ltr" data-theme="dark" data-has-toc data-has-sidebar class="astro-g5ptsecz"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>ARGVUS Ferret | ARGVUS</title><link rel="canonical" href="https://argvus.orbitbits.com/zh-cn/docs/argvus-ferret/"/><link rel="alternate" hreflang="en" href="https://argvus.orbitbits.com/docs/argvus-ferret/"/><link rel="alternate" hreflang="pt-BR" href="https://argvus.orbitbits.com/pt/docs/argvus-ferret/"/><link rel="alternate" hreflang="pt-PT" href="https://argvus.orbitbits.com/pt-pt/docs/argvus-ferret/"/><link rel="alternate" hreflang="es" href="https://argvus.orbitbits.com/es/docs/argvus-ferret/"/><link rel="alternate" hreflang="fr" href="https://argvus.orbitbits.com/fr/docs/argvus-ferret/"/><link rel="alternate" hreflang="it" href="https://argvus.orbitbits.com/it/docs/argvus-ferret/"/><link rel="alternate" hreflang="zh-CN" href="https://argvus.orbitbits.com/zh-cn/docs/argvus-ferret/"/><link rel="alternate" hreflang="ja" href="https://argvus.orbitbits.com/ja/docs/argvus-ferret/"/><link rel="alternate" hreflang="de" href="https://argvus.orbitbits.com/de/docs/argvus-ferret/"/><link rel="alternate" hreflang="ru" href="https://argvus.orbitbits.com/ru/docs/argvus-ferret/"/><link rel="alternate" hreflang="ko" href="https://argvus.orbitbits.com/ko/docs/argvus-ferret/"/><link rel="alternate" hreflang="hi-IN" href="https://argvus.orbitbits.com/hi/docs/argvus-ferret/"/><link rel="alternate" hreflang="ar" href="https://argvus.orbitbits.com/ar/docs/argvus-ferret/"/><link rel="alternate" hreflang="bn-BD" href="https://argvus.orbitbits.com/bn/docs/argvus-ferret/"/><link rel="alternate" hreflang="id-ID" href="https://argvus.orbitbits.com/id/docs/argvus-ferret/"/><link rel="alternate" hreflang="ur-PK" href="https://argvus.orbitbits.com/ur/docs/argvus-ferret/"/><link rel="alternate" hreflang="vi-VN" href="https://argvus.orbitbits.com/vi/docs/argvus-ferret/"/><link rel="alternate" hreflang="tr-TR" href="https://argvus.orbitbits.com/tr/docs/argvus-ferret/"/><link rel="alternate" hreflang="x-default" href="https://argvus.orbitbits.com/docs/argvus-ferret/"/><link rel="sitemap" href="/sitemap-index.xml"/><link rel="shortcut icon" href="/favicon.png" type="image/png"/><meta name="generator" content="Astro v7.3.8"/><meta name="generator" content="Starlight v0.42.6"/><meta property="og:title" content="ARGVUS Ferret"/><meta property="og:type" content="article"/><meta property="og:url" content="https://argvus.orbitbits.com/zh-cn/docs/argvus-ferret/"/><meta property="og:locale" content="zh-CN"/><meta property="og:description" content="在终端中与本地语言模型对话的应用，支持 GGUF 文件和 Ollama，在你的电脑上运行。"/><meta property="og:site_name" content="ARGVUS"/><meta name="twitter:card" content="summary_large_image"/><meta name="description" content="在终端中与本地语言模型对话的应用，支持 GGUF 文件和 Ollama，在你的电脑上运行。"/><script>
+	window.StarlightThemeProvider = (() => {
+		const storedTheme =
+			typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme');
+		const theme =
+			storedTheme ||
+			(window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+		document.documentElement.dataset.theme = theme === 'light' ? 'light' : 'dark';
+		return {
+			updatePickers(theme = storedTheme || 'auto') {
+				document.querySelectorAll('starlight-theme-select').forEach((picker) => {
+					const select = picker.querySelector('select');
+					if (select) select.value = theme;
+					/** @type {HTMLTemplateElement | null} */
+					const tmpl = document.querySelector(`#theme-icons`);
+					const newIcon = tmpl && tmpl.content.querySelector('.' + theme);
+					if (newIcon) {
+						const oldIcon = picker.querySelector('svg.label-icon');
+						if (oldIcon) {
+							oldIcon.replaceChildren(...newIcon.cloneNode(true).childNodes);
+						}
+					}
+				});
+			},
+		};
+	})();
+</script><template id="theme-icons"><svg aria-hidden="true" class="light astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M5 12a1 1 0 0 0-1-1H3a1 1 0 0 0 0 2h1a1 1 0 0 0 1-1Zm.64 5-.71.71a1 1 0 0 0 0 1.41 1 1 0 0 0 1.41 0l.71-.71A1 1 0 0 0 5.64 17ZM12 5a1 1 0 0 0 1-1V3a1 1 0 0 0-2 0v1a1 1 0 0 0 1 1Zm5.66 2.34a1 1 0 0 0 .7-.29l.71-.71a1 1 0 1 0-1.41-1.41l-.66.71a1 1 0 0 0 0 1.41 1 1 0 0 0 .66.29Zm-12-.29a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.71-.71a1.004 1.004 0 1 0-1.43 1.41l.73.71ZM21 11h-1a1 1 0 0 0 0 2h1a1 1 0 0 0 0-2Zm-2.64 6A1 1 0 0 0 17 18.36l.71.71a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.76-.66ZM12 6.5a5.5 5.5 0 1 0 5.5 5.5A5.51 5.51 0 0 0 12 6.5Zm0 9a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Zm0 3.5a1 1 0 0 0-1 1v1a1 1 0 0 0 2 0v-1a1 1 0 0 0-1-1Z"/></svg><svg aria-hidden="true" class="dark astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M21.64 13a1 1 0 0 0-1.05-.14 8.049 8.049 0 0 1-3.37.73 8.15 8.15 0 0 1-8.14-8.1 8.59 8.59 0 0 1 .25-2A1 1 0 0 0 8 2.36a10.14 10.14 0 1 0 14 11.69 1 1 0 0 0-.36-1.05Zm-9.5 6.69A8.14 8.14 0 0 1 7.08 5.22v.27a10.15 10.15 0 0 0 10.14 10.14 9.784 9.784 0 0 0 2.1-.22 8.11 8.11 0 0 1-7.18 4.32v-.04Z"/></svg><svg aria-hidden="true" class="auto astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg></template><link rel="stylesheet" href="/_astro/print.ehPL0gv-.css" media="print"><link rel="stylesheet" href="/_astro/common.9XYdKzvY.css"><style>@font-face{font-family:ARGVUS;src:url(data:font/woff2;base64,d09GMgABAAAAAAfQAAsAAAAAGkgAAAeBAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAG2oGYACBDAqsBKdRCxIAATYCJAMgBCAFgkoHMhs8F6OiZjBSQgBqdcAb4k094PUdKyJxX6vq/Kxny9zNk3ldMbEvQIRYCyJcy9lLnqGEoNEDkCLhKoGFI8uuxtZXV37o+V5mn6evpF2bn0YmHFU5/hoTzTdjxJiZI8aMIAg5iBAyxsxeAts9wgY0LwmrS2gCWgCAQw7tJgcLsKUY2Ei0pLs82B0sdf0xl/F/5/61N32DdkRoAdWMJ2F+cm9y2iT91L4RULpxh2C/kVOsAD2gMFNm0xNmHth4MbMx+x+WErDcRVBsMeD79d8kArgrrLcGx9r8ax/W/GgAYxBAVr+0OQEBBI0FCE6EIBpQpJOrWFAoNHYEbVIINrwIDvOHVkE5x4aGTahgPTf4IteDyv2tFZrl+imz3sZdgFwWWKbCKGmht6M5AuIEUdjJ1deIcVOmF9nlgAdjYFvjMZONdtjfxPyab/MuiVmP5haNpmWSQJBw/woHdmyrAJyBBVf4wvWVkPyQqDWYxYTJqxJE61eTdpb6fzJXqeay+bYz15138bOM7qbpNN0ZEeEhjtpHc75aO+TquvVrh3Rrt8rqk6qZmnszP4qhYABoxJ0PM9J5VeSziOwrZ+KKeF2B9NUcDH1+Lr88em6QheL+RvVetXRXuC66omQSGTbk5k1xR6ZWAAKFAjQzjIQDGM0wGwjRiy0MVybi9iw3cgxPYZ4nX/NSIuzMyCVEFHbcRhi4Vrqp2VvLWula+2hShBMn0zpGPCeW5sRAhGnx8sQlSM+9+b1VSd+EzlbFQbGT8O06CTYk7zNATGq5qgkRGUACMGQsEqSNvByz8BtaT9vQsSYFNJckMhjNIUwzTvTahVwjlZUnnfWeYkHes2DRW0GAOJmFTOVWKJaqaRxtrTNG3MIWQRzKlWdWpgBCT9GwGmdSY00dC9dDtFXEuUVp8TmHxoxyVXmEaoMkz6w0mDplR+1iVQ7VzEpwSYO6WRYRJ+RZC6DFGHDDKmDQ4PXrAQFGUHzttYxDQ2triIg2Oax41I05Oe90t8RFGEbyBdmJk8DS0wy/kbGonlmmtwQMSQnYp9N8R9KEHPo4UEtn/0xjwwAyhQuF+e/wsmMu3oMj565TUh01ZkrTUQUN5WVbk851cZfV4OAwm7F2/518XnlpckcEh1t/XK/3M/IiJHJv3z0jyN6JyD22WtUHYnDfEcLb7rbcPjiCq5dAAfvhicvr15T0eDwjz0dE9faqTck0jyKHwUMgr7toXEBMO0osgkwMvbMbJUgViSClK5hDlbEnMuXTj2WqZSVuQjLX5icbgtt8sVeCj3h0YyIuUgMjJmplQdQa4uRnG6GcQrxJFxDkpMEeYa5lX0+QjhuQSnF9PzQ3vvj6B77+jFO88Oc/3OgXypJlLWsa80xjjSX7ZVkqYMxg4GVvUVVt5jJcPxy/Imupta/sX/YW0xjMmAYqy7L21jLLeOaYZlnLUik3+kVqlWk0alX9+C43NAZkj3s4+0muJNmbvEm9Jb8+yt7Ur/les8PZpb+LY9CrTq66elV5J+NfqOUiihodHUGkGB6w8mYOJLQttrb5O5z23X1rNL39+iJtabRJsA9pPDwGlnoMX2gVH7q9KivjNsZSVUz/ezqoKsu4Wa19cS+E6UiRAy8mUyeb7hD+a5lw16GP3/rbZqwnMBuUjKdzN4OCD6wrxyN3TeLJbOoVb7C1WbJd+UYR48xNG7To4GzG0XmYeXSADbO4s7MnmtlJbHEnrnATXF7qrVuy+7xtMXHFmrDidHLKi0OJaWkX58717I7HzjrjcODMoYPDwabNCOz2JtLdm4tk4o2f5XDYd9YZmW3POut4dCM9n1+4c3fW84mTK/EZDXE1m50Td4hTC+6EI7qTw2OJo2bklRzIEc6j7kVeYFbwxa3n8XXpPsM0CVBZsszmSWOsZa0CpGmGewIQwOoq45Nbq1btefzX7nE+vHv8w3JVH/MlA0UtVi/+WveVWK6NqGOWok53vw7lJYzqs+Kmhppg7/yWV42nPOM0UAd5dGvv99KXv/akMbFkWbAXGIOttjpOHwIInNmD4lc4TqlzdbUnHePclJdNCdFx69K29D0t7hReuong/Fgd/tl4TQhVzbLCqbtOj0Z629RNKPe691B96/r74Ne+YabpRH1PQj88yto700v7488CeCyorDQffybRtf0nl0JQVYKkJIGMEcJA8ytiQEAEkpQUqiCoJEiSYCKEEZhv6q16vatHajFRA2tGDb+Yl2m0qsR4rNFU1eQTzxQCSZKSoISkUAlJIgKUrTO/cuXXGsVx6Y3kqR1WDK1ETod8/qpSqQd94Jc/eNZN7/ff6202f6j6/WWeX3VRm8/9lmRhs6bUb1uG/6wBF9dIbNPr+U8XnllrxmM3L1vCm0QZnu/P/++T6nrzj6ZqHrlVN+pjMV1lYoeuFg7sXRVRfEfrel1t+Mq7vx0/1QrRrgQvnaarhZ/RrorSqaO16WojneM72cnkou9J8x7/I3wcbfr5deIKoz8HF9hPpU9HX2NGTJls3Jj5RfbXmN6aV0WbdtRV1/KHTpnfYZflzQ1y4eCPchEWTDulebPCpvK21mYAAAA=)format("woff2");font-display:swap}:root body span.argvus-wordmark{width:auto;height:auto;color:inherit;opacity:1;line-height:inherit;font-synthesis:none;letter-spacing:.02em;background:0 0;border:0;border-radius:0;margin:0;padding:0;font-family:ARGVUS,sans-serif;font-size:.9em;font-weight:400;display:inline}.orbitbits-logo:where(.astro-ag4kivjz){line-height:0;display:inline-block}.orbitbits-logo:where(.astro-ag4kivjz) img:where(.astro-ag4kivjz){max-width:100%;margin:0;display:block}
+</style><script type="module" src="/_astro/page.cNngjUgL.js"></script></head><body class="astro-g5ptsecz"><a class="sl-skip-link astro-qb7clj6f" href="#_top">跳转到内容</a><div class="page sl-flex astro-yntsjkba"><header class="header astro-yntsjkba"><div class="header astro-by6fddyj"><div class="title-wrapper sl-flex astro-by6fddyj"><a href="/zh-cn" class="site-title argvus-docs-brand sl-flex"><img class="brand-logotype" src="/brand/argvus-logo.svg" alt="" width="48" height="48"><img class="brand-wordmark" src="/brand/argvus-wordmark.svg" alt="ARGVUS" width="178" height="20"><span class="beta-badge">Beta</span><span class="sr-only" translate="no"><span class="argvus-wordmark" translate="no">ARGVUS</span></span></a></div><div class="sl-flex print:hidden astro-by6fddyj"><site-search class=" astro-mzkcc7y6" data-pagefind-filter="version:current" data-translations="{&quot;placeholder&quot;:&quot;搜索&quot;}" data-version="current"><button data-open-modal disabled aria-label="搜索" aria-keyshortcuts="Control+K" class="astro-mzkcc7y6"><svg aria-hidden="true" class="astro-mzkcc7y6 astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M21.71 20.29 18 16.61A9 9 0 1 0 16.61 18l3.68 3.68a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.39ZM11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14Z"/></svg><span class="sl-hidden md:sl-block astro-mzkcc7y6" aria-hidden="true">搜索</span><kbd class="sl-hidden md:sl-flex astro-mzkcc7y6" style="display: none;"><kbd class="astro-mzkcc7y6">Ctrl</kbd><kbd class="astro-mzkcc7y6">K</kbd></kbd></button><dialog style="padding:0" aria-label="搜索" class="astro-mzkcc7y6"><div class="dialog-frame sl-flex astro-mzkcc7y6"><button data-close-modal class="sl-flex md:sl-hidden astro-mzkcc7y6">取消</button><div class="search-container astro-mzkcc7y6"><div id="starlight__search" class="astro-mzkcc7y6"></div></div></div></dialog></site-search><script>
+  ;(() => {
+    const openBtn = document.querySelector('button[data-open-modal]')
+    const shortcut = openBtn?.querySelector('kbd')
+    if (!openBtn || !(shortcut instanceof HTMLElement)) return
+    const platformKey = shortcut.querySelector('kbd')
+    if (platformKey && /(Mac|iPhone|iPod|iPad)/i.test(navigator.platform)) {
+      platformKey.textContent = '⌘'
+      openBtn.setAttribute('aria-keyshortcuts', 'Meta+K')
+    }
+    shortcut.style.display = ''
+  })()
+</script><script type="module" src="/_astro/VersionSearch.astro_astro_type_script_index_0_lang.DXcN3VpH.js"></script></div><div class="sl-hidden md:sl-flex print:hidden right-group astro-by6fddyj"><div class="sl-flex social-icons astro-by6fddyj"><a href="https://github.com/orgs/argvus" rel="me" class="sl-flex astro-n2mnl6yq"><span class="sr-only astro-n2mnl6yq">GitHub</span><svg aria-hidden="true" class="astro-n2mnl6yq astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.08 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3Z"/></svg></a></div><starlight-version-select class="astro-xb5imcnt"><label class="astro-xb5imcnt"><span class="sr-only astro-xb5imcnt">Select version</span><svg aria-hidden="true" class="icon label-icon astro-xb5imcnt astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M11.328 0.198L11.328 0.198L12.924 0.198Q13.260 0.240 13.848 0.303Q14.436 0.366 14.772 0.450L14.772 0.450Q17.124 1.038 19.098 2.424L19.098 2.424Q20.694 3.642 21.576 5.028L21.576 5.028Q23.298 7.296 23.676 10.278L23.676 10.278Q23.676 10.404 23.739 10.698Q23.802 10.992 23.802 11.202L23.802 11.202L23.802 12.924Q23.760 13.176 23.697 13.659Q23.634 14.142 23.550 14.352L23.550 14.352Q22.920 16.914 21.597 18.804Q20.274 20.694 18.048 22.122L18.048 22.122Q16.788 22.794 15.822 23.130L15.822 23.130Q14.604 23.592 13.428 23.676L13.428 23.676Q13.302 23.676 13.050 23.739Q12.798 23.802 12.672 23.802L12.672 23.802L10.950 23.802Q10.698 23.760 10.215 23.697Q9.732 23.634 9.522 23.550L9.522 23.550Q6.960 22.920 5.070 21.597Q3.180 20.274 1.752 18.048L1.752 18.048Q1.080 16.788 0.744 15.822L0.744 15.822Q0.282 14.604 0.198 13.428L0.198 13.428Q0.282 13.344 0.240 13.071Q0.198 12.798 0.198 12.672L0.198 12.672L0.198 11.076Q0.240 10.740 0.303 10.152Q0.366 9.564 0.450 9.228L0.450 9.228Q1.038 6.876 2.424 4.902L2.424 4.902Q3.642 3.138 5.952 1.752L5.952 1.752Q8.052 0.492 10.278 0.324L10.278 0.324Q10.488 0.324 10.824 0.261Q11.160 0.198 11.328 0.198ZM2.172 12.252L2.172 12.252Q2.214 14.898 3.579 17.124Q4.944 19.350 7.212 20.673Q9.480 21.996 12.168 21.975Q14.856 21.954 17.145 20.589Q19.434 19.224 20.736 16.872Q22.038 14.520 21.996 11.748L21.996 11.748Q21.912 9.144 20.526 6.918Q19.140 4.692 16.872 3.432L16.872 3.432Q14.478 2.088 11.748 2.172L11.748 2.172Q9.144 2.214 6.918 3.558Q4.692 4.902 3.432 7.170L3.432 7.170Q2.088 9.522 2.172 12.252ZM12.546 11.958L12.546 12Q12.672 11.874 12.987 11.685Q13.302 11.496 13.428 11.328L13.428 11.328Q15.822 9.774 16.872 8.976L16.872 8.976L16.998 8.892Q17.124 8.808 17.124 8.724L17.124 8.724Q17.292 8.514 17.565 8.577Q17.838 8.640 18.027 8.829Q18.216 9.018 18.174 9.291Q18.132 9.564 17.922 9.774L17.922 9.774L15.780 11.244Q14.352 12.210 13.722 12.798L13.722 12.798L12.252 13.848Q11.958 14.016 11.643 13.890Q11.328 13.764 11.328 13.428L11.328 13.428L11.328 4.902Q11.328 4.272 11.874 4.272L11.874 4.272Q12.084 4.146 12.315 4.314Q12.546 4.482 12.546 4.776L12.546 4.776L12.546 12L12.546 11.958Z"/></svg><select value="current" autocomplete="off" class="astro-xb5imcnt"><option selected value="/zh-cn/docs/argvus-ferret/" class="astro-xb5imcnt">Latest</option><option value="/zh-cn/0.1.0/docs/argvus-ferret/" class="astro-xb5imcnt">v0.1.0</option></select><svg aria-hidden="true" class="icon caret-icon astro-xb5imcnt astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg></label></starlight-version-select><script type="module">customElements.define(`starlight-version-select`,class extends HTMLElement{constructor(){super();let e=this.querySelector(`select`);e&&(e?.addEventListener(`change`,e=>{e.currentTarget instanceof HTMLSelectElement&&(globalThis.location.pathname=e.currentTarget.value)}),window.addEventListener(`pageshow`,t=>{if(!t.persisted)return;let n=e.querySelector(`option[selected]`)?.index;n!==e.selectedIndex&&(e.selectedIndex=n??0)}))}});</script><starlight-theme-select><label style="--sl-select-width: 6.25em" class="astro-2z5xp7gb"><span class="sr-only astro-2z5xp7gb">选择主题</span><svg aria-hidden="true" class="icon label-icon astro-2z5xp7gb astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg><select autocomplete="off" class="astro-2z5xp7gb"><option value="dark" class="astro-2z5xp7gb">深色</option><option value="light" class="astro-2z5xp7gb">浅色</option><option value="auto" selected class="astro-2z5xp7gb">自动</option></select><svg aria-hidden="true" class="icon caret astro-2z5xp7gb astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg></label></starlight-theme-select><script>
+	StarlightThemeProvider.updatePickers();
+</script><script type="module">var e=`starlight-theme`,t=e=>e===`auto`||e===`dark`||e===`light`?e:`auto`,n=()=>t(typeof localStorage<`u`&&localStorage.getItem(e));function r(t){typeof localStorage<`u`&&localStorage.setItem(e,t===`light`||t===`dark`?t:``)}var i=()=>matchMedia(`(prefers-color-scheme: light)`).matches?`light`:`dark`;function a(e){StarlightThemeProvider.updatePickers(e),document.documentElement.dataset.theme=e===`auto`?i():e,r(e)}matchMedia(`(prefers-color-scheme: light)`).addEventListener(`change`,()=>{n()===`auto`&&a(`auto`)});var o=class extends HTMLElement{constructor(){super(),a(n()),this.querySelector(`select`)?.addEventListener(`change`,e=>{e.currentTarget instanceof HTMLSelectElement&&a(t(e.currentTarget.value))})}};customElements.define(`starlight-theme-select`,o);</script><div class="docs-language-picker"><details class="docs-language-menu"><summary aria-label="Change language" aria-haspopup="listbox"><span class="docs-language-current-flag" aria-hidden="true">🇨🇳</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 6 4.5 4 4.5-4"></path></svg></summary><div class="docs-language-popover"><label class="docs-language-search"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"></circle><path d="m13 13 4 4"></path></svg><input type="search" placeholder="Search languages…" aria-label="Search languages" autocomplete="off" data-docs-language-search></label><div class="docs-language-options" role="listbox" aria-label="Languages"><a class="docs-language-option" href="/ar/docs/argvus-ferret/" role="option" aria-selected="false" data-docs-language-option data-search="Arabic العربية ar"><span class="docs-language-flag" aria-hidden="true">🇸🇦</span><span>العربية</span></a><a class="docs-language-option" href="/bn/docs/argvus-ferret/" role="option" aria-selected="false" data-docs-language-option data-search="Bengali বাংলা bn"><span class="docs-language-flag" aria-hidden="true">🇧🇩</span><span>বাংলা</span></a><a class="docs-language-option" href="/zh-cn/docs/argvus-ferret/" role="option" aria-selected="true" aria-current="page" data-docs-language-option data-search="Chinese 中文 zh-cn"><span class="docs-language-flag" aria-hidden="true">🇨🇳</span><span>中文</span></a><a class="docs-language-option" href="/docs/argvus-ferret/" role="option" aria-selected="false" data-docs-language-option data-search="English English root"><span class="docs-language-flag" aria-hidden="true">🇬🇧</span><span>English</span></a><a class="docs-language-option" href="/fr/docs/argvus-ferret/" role="option" aria-selected="false" data-docs-language-option data-search="French Français fr"><span class="docs-language-flag" aria-hidden="true">🇫🇷</span><span>Français</span></a><a class="docs-language-option" href="/de/docs/argvus-ferret/" role="option" aria-selected="false" data-docs-language-option data-search="German Deutsch de"><span class="docs-language-flag" aria-hidden="true">🇩🇪</span><span>Deutsch</span></a><a class="docs-language-option" href="/hi/docs/argvus-ferret/" role="option" aria-selected="false" data-docs-language-option data-search="Hindi हिन्दी hi"><span class="docs-language-flag" aria-hidden="true">🇮🇳</span><span>हिन्दी</span></a><a class="docs-language-option" href="/id/docs/argvus-ferret/" role="option" aria-selected="false" data-docs-language-option data-search="Indonesian Bahasa Indonesia id"><span class="docs-language-flag" aria-hidden="true">🇮🇩</span><span>Bahasa Indonesia</span></a><a class="docs-language-option" href="/it/docs/argvus-ferret/" role="option" aria-selected="false" data-docs-language-option data-search="Italian Italiano it"><span class="docs-language-flag" aria-hidden="true">🇮🇹</span><span>Italiano</span></a><a class="docs-language-option" href="/ja/docs/argvus-ferret/" role="option" aria-selected="false" data-docs-language-option data-search="Japanese 日本語 ja"><span class="docs-language-flag" aria-hidden="true">🇯🇵</span><span>日本語</span></a><a class="docs-language-option" href="/ko/docs/argvus-ferret/" role="option" aria-selected="false" data-docs-language-option data-search="Korean 한국어 ko"><span class="docs-language-flag" aria-hidden="true">🇰🇷</span><span>한국어</span></a><a class="docs-language-option" href="/pt/docs/argvus-ferret/" role="option" aria-selected="false" data-docs-language-option data-search="Portuguese (Brazil) Português (Brasil) pt"><span class="docs-language-flag" aria-hidden="true">🇧🇷</span><span>Português (Brasil)</span></a><a class="docs-language-option" href="/pt-pt/docs/argvus-ferret/" role="option" aria-selected="false" data-docs-language-option data-search="Portuguese (Portugal) Português (Portugal) pt-pt"><span class="docs-language-flag" aria-hidden="true">🇵🇹</span><span>Português (Portugal)</span></a><a class="docs-language-option" href="/ru/docs/argvus-ferret/" role="option" aria-selected="false" data-docs-language-option data-search="Russian Русский ru"><span class="docs-language-flag" aria-hidden="true">🇷🇺</span><span>Русский</span></a><a class="docs-language-option" href="/es/docs/argvus-ferret/" role="option" aria-selected="false" data-docs-language-option data-search="Spanish Español es"><span class="docs-language-flag" aria-hidden="true">🇪🇸</span><span>Español</span></a><a class="docs-language-option" href="/tr/docs/argvus-ferret/" role="option" aria-selected="false" data-docs-language-option data-search="Turkish Türkçe tr"><span class="docs-language-flag" aria-hidden="true">🇹🇷</span><span>Türkçe</span></a><a class="docs-language-option" href="/ur/docs/argvus-ferret/" role="option" aria-selected="false" data-docs-language-option data-search="Urdu اردو ur"><span class="docs-language-flag" aria-hidden="true">🇵🇰</span><span>اردو</span></a><a class="docs-language-option" href="/vi/docs/argvus-ferret/" role="option" aria-selected="false" data-docs-language-option data-search="Vietnamese Tiếng Việt vi"><span class="docs-language-flag" aria-hidden="true">🇻🇳</span><span>Tiếng Việt</span></a><p class="docs-language-empty" data-docs-language-empty hidden>No languages found.</p></div></div></details></div><script type="module">document.querySelectorAll(`.docs-language-menu`).forEach(e=>{let t=e.querySelector(`[data-docs-language-search]`),n=Array.from(e.querySelectorAll(`[data-docs-language-option]`)),r=e.querySelector(`[data-docs-language-empty]`),i=()=>{t&&(t.value=``,n.forEach(e=>{e.hidden=!1}),r&&(r.hidden=!0))};e.addEventListener(`toggle`,()=>{e.open?(i(),requestAnimationFrame(()=>t?.focus())):i()}),t?.addEventListener(`input`,()=>{let e=(t.value??``).normalize(`NFD`).replace(/\p{Diacritic}/gu,``).toLocaleLowerCase(),i=0;n.forEach(t=>{t.hidden=!(t.dataset.search??``).normalize(`NFD`).replace(/\p{Diacritic}/gu,``).toLocaleLowerCase().includes(e),t.hidden||i++}),r&&(r.hidden=i>0)}),document.addEventListener(`click`,t=>{t.target instanceof Node&&!e.contains(t.target)&&(e.open=!1)}),e.addEventListener(`keydown`,t=>{t.key===`Escape`&&(e.open=!1,e.querySelector(`summary`)?.focus())})});</script></div></div></header><nav class="sidebar print:hidden astro-yntsjkba" aria-label="主要"><button popovertarget="starlight__sidebar" class="sl-menu-button sl-flex md:sl-hidden print:hidden astro-r2osgdlg"><svg aria-hidden="true" class="open-menu astro-r2osgdlg astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M3 8h18a1 1 0 1 0 0-2H3a1 1 0 0 0 0 2Zm18 8H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Zm0-5H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Z"/></svg><svg aria-hidden="true" class="close-menu astro-r2osgdlg astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="m13.41 12 6.3-6.29a1.004 1.004 0 1 0-1.42-1.42L12 10.59l-6.29-6.3a1.004 1.004 0 0 0-1.42 1.42l6.3 6.29-6.3 6.29a1 1 0 0 0 0 1.42.998.998 0 0 0 1.42 0l6.29-6.3 6.29 6.3a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.42L13.41 12Z"/></svg><span class="sr-only astro-r2osgdlg">菜单</span></button><script type="module">var e=class extends HTMLElement{constructor(){super();let e=matchMedia(`(min-width: 50em)`),t=()=>{this.popover=e.matches?null:`auto`};t(),e.addEventListener(`change`,()=>t()),this.addEventListener(`toggle`,({newState:e})=>this.trapFocus(e===`open`))}trapFocus(e){document.querySelectorAll(`.main-frame, .sl-skip-link`).forEach(t=>{t.toggleAttribute(`inert`,e)})}};customElements.define(`sl-sidebar-pane`,e);</script><script type="module">var e=document.querySelector(`.sidebar-toggle-all`),t=document.getElementById(`starlight__sidebar`);e?.addEventListener(`click`,()=>{if(!t)return;let n=e.dataset.expanded!==`true`;t.querySelectorAll(`details`).forEach(e=>{e.open=n}),e.dataset.expanded=String(n),e.textContent=n?e.dataset.collapseLabel??``:e.dataset.expandLabel??``});</script><sl-sidebar-pane popover id="starlight__sidebar" class="sidebar-pane astro-yntsjkba"><div class="sidebar-content sl-flex astro-yntsjkba"><div class="sidebar-tools"><button type="button" class="sidebar-toggle-all" data-collapse-label="全部折叠" data-expand-label="全部展开" aria-controls="starlight__sidebar" data-expanded="false">全部展开</button></div><sl-sidebar-state-persist data-hash="1qdyim1" class="astro-ipdry5cl"><script aria-hidden="true">
+		(() => {
+			try {
+				if (!matchMedia('(min-width: 50em)').matches) return;
+				/** @type {HTMLElement | null} */
+				const target = document.querySelector('sl-sidebar-state-persist');
+				const state = JSON.parse(sessionStorage.getItem('sl-sidebar-state') || '0');
+				if (!target || !state || target.dataset.hash !== state.hash) return;
+				window._starlightScrollRestore = state.scroll;
+				customElements.define(
+					'sl-sidebar-restore',
+					class SidebarRestore extends HTMLElement {
+						connectedCallback() {
+							try {
+								const idx = parseInt(this.dataset.index || '');
+								const details = this.closest('details');
+								if (details && typeof state.open[idx] === 'boolean') details.open = state.open[idx];
+							} catch {}
+						}
+					}
+				);
+			} catch {}
+		})();
+	</script><ul class="top-level astro-rmhv4bp6"><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/introduction/" class="large astro-rmhv4bp6"><span class="astro-rmhv4bp6">介绍</span></a></li><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/quick-start/" class="large astro-rmhv4bp6"><span class="astro-rmhv4bp6">快速开始</span></a></li><li class="astro-rmhv4bp6"><details class="astro-rmhv4bp6"><summary class="astro-rmhv4bp6"><span class="group-label astro-rmhv4bp6"><span class="large astro-rmhv4bp6">入门</span></span><svg aria-hidden="true" class="caret astro-rmhv4bp6 astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="0"></sl-sidebar-restore><ul class="astro-rmhv4bp6"><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/getting-started/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">概览</span></a></li><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/getting-started/installation/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">安装</span></a></li><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/getting-started/installation/requirements/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">要求</span></a></li><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/getting-started/installation/install/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">安装 <span class="argvus-wordmark" translate="no">ARGVUS</span></span></a></li><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/getting-started/installation/first-session/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">第一次会议</span></a></li><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/user-guide/getting-started/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">第一次配置</span></a></li></ul></details></li><li class="astro-rmhv4bp6"><details open class="astro-rmhv4bp6"><summary class="astro-rmhv4bp6"><span class="group-label astro-rmhv4bp6"><span class="large astro-rmhv4bp6">用户指南</span></span><svg aria-hidden="true" class="caret astro-rmhv4bp6 astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="1"></sl-sidebar-restore><ul class="astro-rmhv4bp6"><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/user-guide/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">概览</span></a></li><li class="astro-rmhv4bp6"><details class="astro-rmhv4bp6"><summary class="astro-rmhv4bp6"><span class="group-label astro-rmhv4bp6"><span class="large astro-rmhv4bp6">桌面</span></span><svg aria-hidden="true" class="caret astro-rmhv4bp6 astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="2"></sl-sidebar-restore><ul class="astro-rmhv4bp6"><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/user-guide/desktop/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">桌面</span></a></li><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/components/argvus-taskbar-calendar/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">日历</span></a></li><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/argvus-notifications/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">通知</span></a></li></ul></details></li><li class="astro-rmhv4bp6"><details class="astro-rmhv4bp6"><summary class="astro-rmhv4bp6"><span class="group-label astro-rmhv4bp6"><span class="large astro-rmhv4bp6">输入与窗口</span></span><svg aria-hidden="true" class="caret astro-rmhv4bp6 astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="3"></sl-sidebar-restore><ul class="astro-rmhv4bp6"><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/argvus-hyprland/keyboard-shortcuts/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">键盘快捷键</span></a></li><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/argvus-hyprland/windows-and-layout/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">窗口与布局</span></a></li><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/argvus-hyprland/input/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">鼠标与触摸板</span></a></li></ul></details></li><li class="astro-rmhv4bp6"><details open class="astro-rmhv4bp6"><summary class="astro-rmhv4bp6"><span class="group-label astro-rmhv4bp6"><span class="large astro-rmhv4bp6">应用程序</span></span><svg aria-hidden="true" class="caret astro-rmhv4bp6 astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="4"></sl-sidebar-restore><ul class="astro-rmhv4bp6"><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/user-guide/applications/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">概览</span></a></li><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/argvus-ai/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">AI 代理</span></a></li><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/argvus-connect/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6"><span class="argvus-wordmark" translate="no">ARGVUS</span> Connect</span></a></li><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/argvus-ferret/" aria-current="page" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6"><span class="argvus-wordmark" translate="no">ARGVUS</span> Ferret</span></a></li><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/argvus-files/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6"><span class="argvus-wordmark" translate="no">ARGVUS</span> Files</span></a></li><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/argvus-todo/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6"><span class="argvus-wordmark" translate="no">ARGVUS</span> TODO</span></a></li><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/argvus-backup/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6"><span class="argvus-wordmark" translate="no">ARGVUS</span> Backup</span></a></li><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/argvus-wellness/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6"><span class="argvus-wordmark" translate="no">ARGVUS</span> Wellness</span></a></li><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/argvus-launcher/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">应用启动器</span></a></li><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/components/argvus-terminal/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">终端</span></a></li><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/components/argvus-system-monitor/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">系统监视器</span></a></li><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/components/argvus-focus/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6"><span class="argvus-wordmark" translate="no">ARGVUS</span> 焦点</span></a></li><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/components/argvus-clock/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6"><span class="argvus-wordmark" translate="no">ARGVUS</span> 时钟</span></a></li><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/argvus-games/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">游戏</span></a></li></ul></details></li><li class="astro-rmhv4bp6"><details class="astro-rmhv4bp6"><summary class="astro-rmhv4bp6"><span class="group-label astro-rmhv4bp6"><span class="large astro-rmhv4bp6">会话与登录</span></span><svg aria-hidden="true" class="caret astro-rmhv4bp6 astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="5"></sl-sidebar-restore><ul class="astro-rmhv4bp6"><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/user-guide/sessions/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">会话</span></a></li><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/components/argvus-greeter/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">登录欢迎界面</span></a></li><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/argvus-lock/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">锁屏</span></a></li><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/argvus-session/graphical-session/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">图形会话</span></a></li><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/argvus-session/tty-session/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">TTY 会话</span></a></li></ul></details></li><li class="astro-rmhv4bp6"><details class="astro-rmhv4bp6"><summary class="astro-rmhv4bp6"><span class="group-label astro-rmhv4bp6"><span class="large astro-rmhv4bp6">外观</span></span><svg aria-hidden="true" class="caret astro-rmhv4bp6 astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="6"></sl-sidebar-restore><ul class="astro-rmhv4bp6"><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/user-guide/appearance/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">概览</span></a></li><li class="astro-rmhv4bp6"><details class="astro-rmhv4bp6"><summary class="astro-rmhv4bp6"><span class="group-label astro-rmhv4bp6"><span class="large astro-rmhv4bp6">主题</span></span><svg aria-hidden="true" class="caret astro-rmhv4bp6 astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="7"></sl-sidebar-restore><ul class="astro-rmhv4bp6"><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/components/argvus-themes/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">概览</span></a></li><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/components/argvus-themes/installing-themes/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">安装主题</span></a></li><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/components/argvus-themes/official-themes/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">官方主题</span></a></li><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/components/argvus-themes/highlight-color/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">自定义高亮颜色</span></a></li><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/components/argvus-themes/import-and-export/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">导入和导出主题</span></a></li></ul></details></li><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/argvus-appearance/wallpapers/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">壁纸</span></a></li><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/argvus-appearance/fonts-and-icons/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">字体与图标</span></a></li><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/argvus-appearance/effects/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">效果</span></a></li></ul></details></li><li class="astro-rmhv4bp6"><details class="astro-rmhv4bp6"><summary class="astro-rmhv4bp6"><span class="group-label astro-rmhv4bp6"><span class="large astro-rmhv4bp6">硬件与网络</span></span><svg aria-hidden="true" class="caret astro-rmhv4bp6 astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="8"></sl-sidebar-restore><ul class="astro-rmhv4bp6"><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/user-guide/hardware/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">硬件</span></a></li><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/argvus-display/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">显示器</span></a></li><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/components/argvus-network/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">网络与蓝牙</span></a></li><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/argvus-power/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">电源</span></a></li><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/components/argvus-removable-devices/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">可移动设备</span></a></li><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/user-guide/virtual-machines/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">虚拟机</span></a></li></ul></details></li><li class="astro-rmhv4bp6"><details class="astro-rmhv4bp6"><summary class="astro-rmhv4bp6"><span class="group-label astro-rmhv4bp6"><span class="large astro-rmhv4bp6">系统与隐私</span></span><svg aria-hidden="true" class="caret astro-rmhv4bp6 astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="9"></sl-sidebar-restore><ul class="astro-rmhv4bp6"><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/components/argvus-control-center/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">控制中心</span></a></li><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/components/argvus-focus/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6"><span class="argvus-wordmark" translate="no">ARGVUS</span> 焦点</span></a></li><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/user-guide/localization/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">语言与区域</span></a></li><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/components/argvus-accounts/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">账户</span></a></li><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/components/argvus-clock/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6"><span class="argvus-wordmark" translate="no">ARGVUS</span> 时钟</span></a></li><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/user-guide/privacy-and-security/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">隐私与安全</span></a></li><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/argvus-firewall/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">防火墙</span></a></li></ul></details></li><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/user-guide/where-to-configure/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">在哪里配置设置</span></a></li><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/user-guide/night-light/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">夜灯</span></a></li></ul></details></li><li class="astro-rmhv4bp6"><details class="astro-rmhv4bp6"><summary class="astro-rmhv4bp6"><span class="group-label astro-rmhv4bp6"><span class="large astro-rmhv4bp6">帮助</span></span><svg aria-hidden="true" class="caret astro-rmhv4bp6 astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="10"></sl-sidebar-restore><ul class="astro-rmhv4bp6"><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/user-guide/faq/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">常见问题</span></a></li><li class="astro-rmhv4bp6"><details class="astro-rmhv4bp6"><summary class="astro-rmhv4bp6"><span class="group-label astro-rmhv4bp6"><span class="large astro-rmhv4bp6">故障排除</span></span><svg aria-hidden="true" class="caret astro-rmhv4bp6 astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="11"></sl-sidebar-restore><ul class="astro-rmhv4bp6"><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/user-guide/troubleshooting/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">概览</span></a></li><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/user-guide/troubleshooting/installation/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">安装故障排除</span></a></li><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/user-guide/troubleshooting/session-startup/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">会话启动故障排除</span></a></li><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/user-guide/troubleshooting/display-and-hyprland/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">显示和 Hyprland 故障排除</span></a></li><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/user-guide/troubleshooting/graphics-and-virtual-machines/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">图形和虚拟机</span></a></li><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/user-guide/troubleshooting/theme-and-wallpaper/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">主题和壁纸故障排除</span></a></li></ul></details></li></ul></details></li><li class="astro-rmhv4bp6"><details class="astro-rmhv4bp6"><summary class="astro-rmhv4bp6"><span class="group-label astro-rmhv4bp6"><span class="large astro-rmhv4bp6">组件</span></span><svg aria-hidden="true" class="caret astro-rmhv4bp6 astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="12"></sl-sidebar-restore><ul class="astro-rmhv4bp6"><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/components/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">概览</span></a></li><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/components/argvus-accounts/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">账户</span></a></li><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/components/argvus-control-center/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">控制中心</span></a></li><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/components/argvus-greeter/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">登录欢迎界面</span></a></li><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/components/argvus-i18n/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6"><span class="argvus-wordmark" translate="no">ARGVUS</span> 国际化</span></a></li><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/components/argvus-keys/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">按键</span></a></li><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/components/argvus-loading-theme/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">加载覆盖层</span></a></li><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/components/argvus-network/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">网络与蓝牙</span></a></li><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/components/argvus-projects/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">项目</span></a></li><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/components/argvus-removable-devices/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">可移动设备</span></a></li><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/components/argvus-system-monitor/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">系统监视器</span></a></li><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/components/argvus-taskbar-calendar/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">日历</span></a></li><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/components/argvus-terminal/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">终端</span></a></li><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/components/argvus-widget-telemetry/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">小组件遥测</span></a></li><li class="astro-rmhv4bp6"><details class="astro-rmhv4bp6"><summary class="astro-rmhv4bp6"><span class="group-label astro-rmhv4bp6"><span class="large astro-rmhv4bp6">主题</span></span><svg aria-hidden="true" class="caret astro-rmhv4bp6 astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="13"></sl-sidebar-restore><ul class="astro-rmhv4bp6"><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/components/argvus-themes/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">概览</span></a></li><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/components/argvus-themes/installing-themes/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">安装主题</span></a></li><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/components/argvus-themes/official-themes/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">官方主题</span></a></li><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/components/argvus-themes/highlight-color/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">自定义高亮颜色</span></a></li><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/components/argvus-themes/import-and-export/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">导入和导出主题</span></a></li></ul></details></li><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/components/argvus-calculator/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6"><span class="argvus-wordmark" translate="no">ARGVUS</span> 计算器</span></a></li><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/components/argvus-capture/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6"><span class="argvus-wordmark" translate="no">ARGVUS</span> Capture</span></a></li><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/components/argvus-du/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6"><span class="argvus-wordmark" translate="no">ARGVUS</span> 磁盘使用分析器</span></a></li><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/components/argvus-sensors/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">温度传感器</span></a></li><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/components/argvus-web-apps/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Untitled</span></a></li></ul></details></li><li class="astro-rmhv4bp6"><details class="astro-rmhv4bp6"><summary class="astro-rmhv4bp6"><span class="group-label astro-rmhv4bp6"><span class="large astro-rmhv4bp6">会话与登录</span></span><svg aria-hidden="true" class="caret astro-rmhv4bp6 astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="14"></sl-sidebar-restore><ul class="astro-rmhv4bp6"><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/argvus-lock/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">锁屏</span></a></li><li class="astro-rmhv4bp6"><details class="astro-rmhv4bp6"><summary class="astro-rmhv4bp6"><span class="group-label astro-rmhv4bp6"><span class="large astro-rmhv4bp6">会话</span></span><svg aria-hidden="true" class="caret astro-rmhv4bp6 astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="15"></sl-sidebar-restore><ul class="astro-rmhv4bp6"><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/argvus-session/graphical-session/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">图形会话</span></a></li><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/argvus-session/tty-session/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">TTY 会话</span></a></li></ul></details></li><li class="astro-rmhv4bp6"><details class="astro-rmhv4bp6"><summary class="astro-rmhv4bp6"><span class="group-label astro-rmhv4bp6"><span class="large astro-rmhv4bp6">启动画面</span></span><svg aria-hidden="true" class="caret astro-rmhv4bp6 astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="16"></sl-sidebar-restore><ul class="astro-rmhv4bp6"><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/argvus-boot-splash/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">概览</span></a></li><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/argvus-boot-splash/installation/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">安装</span></a></li><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/argvus-boot-splash/usage/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">使用</span></a></li><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/argvus-boot-splash/uki-splash/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">UKI 和 systemd-boot 启动画面</span></a></li><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/argvus-boot-splash/troubleshooting/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">故障排除</span></a></li><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/argvus-boot-splash/reference/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">参考</span></a></li><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/argvus-boot-splash/uninstallation/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">卸载</span></a></li><li class="astro-rmhv4bp6"><details class="astro-rmhv4bp6"><summary class="astro-rmhv4bp6"><span class="group-label astro-rmhv4bp6"><span class="large astro-rmhv4bp6">开发者备注</span></span><svg aria-hidden="true" class="caret astro-rmhv4bp6 astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="17"></sl-sidebar-restore><ul class="astro-rmhv4bp6"><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/argvus-boot-splash/developer-guide/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">开发者指南</span></a></li><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/argvus-boot-splash/developer-guide/theme/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">主题架构</span></a></li><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/argvus-boot-splash/developer-guide/packaging/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">包装</span></a></li><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/argvus-boot-splash/developer-guide/ci-releases/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">持续集成和发布</span></a></li><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/argvus-boot-splash/developer-guide/workflow/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">惯例和已知缺口</span></a></li></ul></details></li></ul></details></li></ul></details></li><li class="astro-rmhv4bp6"><details class="astro-rmhv4bp6"><summary class="astro-rmhv4bp6"><span class="group-label astro-rmhv4bp6"><span class="large astro-rmhv4bp6">桌面 Shell</span></span><svg aria-hidden="true" class="caret astro-rmhv4bp6 astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="18"></sl-sidebar-restore><ul class="astro-rmhv4bp6"><li class="astro-rmhv4bp6"><details class="astro-rmhv4bp6"><summary class="astro-rmhv4bp6"><span class="group-label astro-rmhv4bp6"><span class="large astro-rmhv4bp6">Hyprland</span></span><svg aria-hidden="true" class="caret astro-rmhv4bp6 astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="19"></sl-sidebar-restore><ul class="astro-rmhv4bp6"><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/argvus-hyprland/keyboard-shortcuts/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">键盘快捷键</span></a></li><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/argvus-hyprland/input/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">鼠标与触摸板</span></a></li><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/argvus-hyprland/windows-and-layout/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">窗口与布局</span></a></li><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/argvus-hyprland/hyprland-overrides/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Hyprland 覆盖</span></a></li></ul></details></li><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/argvus-launcher/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">启动器</span></a></li><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/argvus-notifications/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">通知</span></a></li><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/argvus-portal/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">门户</span></a></li></ul></details></li><li class="astro-rmhv4bp6"><details class="astro-rmhv4bp6"><summary class="astro-rmhv4bp6"><span class="group-label astro-rmhv4bp6"><span class="large astro-rmhv4bp6">系统与设置</span></span><svg aria-hidden="true" class="caret astro-rmhv4bp6 astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="20"></sl-sidebar-restore><ul class="astro-rmhv4bp6"><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/argvus-display/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">显示器</span></a></li><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/argvus-power/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">电源</span></a></li><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/argvus-firewall/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">防火墙</span></a></li></ul></details></li><li class="astro-rmhv4bp6"><details class="astro-rmhv4bp6"><summary class="astro-rmhv4bp6"><span class="group-label astro-rmhv4bp6"><span class="large astro-rmhv4bp6">外观与资源</span></span><svg aria-hidden="true" class="caret astro-rmhv4bp6 astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="21"></sl-sidebar-restore><ul class="astro-rmhv4bp6"><li class="astro-rmhv4bp6"><details class="astro-rmhv4bp6"><summary class="astro-rmhv4bp6"><span class="group-label astro-rmhv4bp6"><span class="large astro-rmhv4bp6">外观</span></span><svg aria-hidden="true" class="caret astro-rmhv4bp6 astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="22"></sl-sidebar-restore><ul class="astro-rmhv4bp6"><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/argvus-appearance/wallpapers/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">壁纸</span></a></li><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/argvus-appearance/fonts-and-icons/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">字体与图标</span></a></li><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/argvus-appearance/effects/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">效果</span></a></li><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/argvus-appearance/layout-modes/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">布局模式</span></a></li><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/argvus-appearance/theme-selector/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">可视化主题选择器</span></a></li></ul></details></li><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/argvus-icons/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6"><span class="argvus-wordmark" translate="no">ARGVUS</span> 图标</span></a></li><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/argvus-fonts/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6"><span class="argvus-wordmark" translate="no">ARGVUS</span> 字体</span></a></li><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/argvus-wallpapers/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">壁纸</span></a></li></ul></details></li><li class="astro-rmhv4bp6"><details class="astro-rmhv4bp6"><summary class="astro-rmhv4bp6"><span class="group-label astro-rmhv4bp6"><span class="large astro-rmhv4bp6">应用与工具</span></span><svg aria-hidden="true" class="caret astro-rmhv4bp6 astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="23"></sl-sidebar-restore><ul class="astro-rmhv4bp6"><li class="astro-rmhv4bp6"><details class="astro-rmhv4bp6"><summary class="astro-rmhv4bp6"><span class="group-label astro-rmhv4bp6"><span class="large astro-rmhv4bp6">AI 代理</span></span><svg aria-hidden="true" class="caret astro-rmhv4bp6 astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="24"></sl-sidebar-restore><ul class="astro-rmhv4bp6"><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/argvus-ai/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">概览</span></a></li><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/argvus-ai/installation/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">安装</span></a></li><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/argvus-ai/usage/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">使用与故障排除</span></a></li><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/argvus-ai/prompt/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Untitled</span></a></li></ul></details></li><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/argvus-connect/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6"><span class="argvus-wordmark" translate="no">ARGVUS</span> Connect</span></a></li><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/argvus-ferret/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6"><span class="argvus-wordmark" translate="no">ARGVUS</span> Ferret</span></a></li><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/argvus-files/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6"><span class="argvus-wordmark" translate="no">ARGVUS</span> Files</span></a></li><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/argvus-todo/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6"><span class="argvus-wordmark" translate="no">ARGVUS</span> TODO</span></a></li><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/argvus-backup/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6"><span class="argvus-wordmark" translate="no">ARGVUS</span> Backup</span></a></li><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/argvus-wellness/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6"><span class="argvus-wordmark" translate="no">ARGVUS</span> Wellness</span></a></li><li class="astro-rmhv4bp6"><details class="astro-rmhv4bp6"><summary class="astro-rmhv4bp6"><span class="group-label astro-rmhv4bp6"><span class="large astro-rmhv4bp6">游戏</span></span><svg aria-hidden="true" class="caret astro-rmhv4bp6 astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="25"></sl-sidebar-restore><ul class="astro-rmhv4bp6"><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/argvus-games/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">概览</span></a></li><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/argvus-games/snake/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">蛇</span></a></li></ul></details></li><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/argvus-game-snake/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">蛇</span></a></li><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/argvus-assistive-tools/troubleshooting/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">故障排查</span></a></li></ul></details></li><li class="astro-rmhv4bp6"><details class="astro-rmhv4bp6"><summary class="astro-rmhv4bp6"><span class="group-label astro-rmhv4bp6"><span class="large astro-rmhv4bp6">其他组件</span></span><svg aria-hidden="true" class="caret astro-rmhv4bp6 astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="26"></sl-sidebar-restore><ul class="astro-rmhv4bp6"><li class="astro-rmhv4bp6"><details class="astro-rmhv4bp6"><summary class="astro-rmhv4bp6"><span class="group-label astro-rmhv4bp6"><span class="large astro-rmhv4bp6"><span class="argvus-wordmark" translate="no">ARGVUS</span> Shell</span></span><svg aria-hidden="true" class="caret astro-rmhv4bp6 astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="27"></sl-sidebar-restore><ul class="astro-rmhv4bp6"><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/argvus-shell/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">概览</span></a></li><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/argvus-shell/taskbar/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">任务栏</span></a></li><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/argvus-shell/widgets/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">小工具</span></a></li></ul></details></li></ul></details></li><li class="astro-rmhv4bp6"><details class="astro-rmhv4bp6"><summary class="astro-rmhv4bp6"><span class="group-label astro-rmhv4bp6"><span class="large astro-rmhv4bp6">参考</span></span><svg aria-hidden="true" class="caret astro-rmhv4bp6 astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="28"></sl-sidebar-restore><ul class="astro-rmhv4bp6"><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/reference/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">概览</span></a></li><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/reference/argvus-config/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6"><span class="argvus-wordmark" translate="no">ARGVUS</span> 配置</span></a></li><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/reference/configuration-files/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">配置文件</span></a></li><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/reference/file-locations/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">文件位置</span></a></li><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/reference/environment-variables/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">环境变量</span></a></li><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/reference/command-line/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">命令行</span></a></li><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/reference/services/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">服务</span></a></li><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/reference/dbus-interfaces/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">D-Bus 接口</span></a></li><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/reference/package-matrix/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">软件包矩阵</span></a></li></ul></details></li><li class="astro-rmhv4bp6"><details class="astro-rmhv4bp6"><summary class="astro-rmhv4bp6"><span class="group-label astro-rmhv4bp6"><span class="large astro-rmhv4bp6">开发者指南</span></span><svg aria-hidden="true" class="caret astro-rmhv4bp6 astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="29"></sl-sidebar-restore><ul class="astro-rmhv4bp6"><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/developer-guide/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">概览</span></a></li><li class="astro-rmhv4bp6"><details class="astro-rmhv4bp6"><summary class="astro-rmhv4bp6"><span class="group-label astro-rmhv4bp6"><span class="large astro-rmhv4bp6">架构</span></span><svg aria-hidden="true" class="caret astro-rmhv4bp6 astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="30"></sl-sidebar-restore><ul class="astro-rmhv4bp6"><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/developer-guide/architecture/overview/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">架构概述</span></a></li><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/developer-guide/architecture/repository-roles/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">仓库角色</span></a></li><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/developer-guide/architecture/integration-map/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">集成图</span></a></li><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/developer-guide/architecture/runtime-lifecycle/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">运行时生命周期</span></a></li><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/developer-guide/architecture/configuration-and-state/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">配置与状态</span></a></li></ul></details></li><li class="astro-rmhv4bp6"><details class="astro-rmhv4bp6"><summary class="astro-rmhv4bp6"><span class="group-label astro-rmhv4bp6"><span class="large astro-rmhv4bp6">子系统</span></span><svg aria-hidden="true" class="caret astro-rmhv4bp6 astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="31"></sl-sidebar-restore><ul class="astro-rmhv4bp6"><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/developer-guide/subsystems/session-and-systemd/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">会话和 systemd</span></a></li><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/developer-guide/subsystems/hyprland/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Hyprland 集成</span></a></li><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/developer-guide/subsystems/shell-surfaces/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">贝壳表面</span></a></li><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/developer-guide/subsystems/appearance-and-themes/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">外观与主题</span></a></li><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/developer-guide/subsystems/greeter-lock-and-splash/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">问候者、锁和飞溅</span></a></li><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/developer-guide/subsystems/providers-and-services/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">供应商和服务</span></a></li></ul></details></li><li class="astro-rmhv4bp6"><details class="astro-rmhv4bp6"><summary class="astro-rmhv4bp6"><span class="group-label astro-rmhv4bp6"><span class="large astro-rmhv4bp6">组件参考</span></span><svg aria-hidden="true" class="caret astro-rmhv4bp6 astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="32"></sl-sidebar-restore><ul class="astro-rmhv4bp6"><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/developer-guide/component-reference/core-and-dispatcher/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">核心与调度器</span></a></li><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/developer-guide/component-reference/providers-and-services/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">供应商和服务</span></a></li><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/developer-guide/component-reference/ui-components/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">用户界面组件</span></a></li><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/developer-guide/component-reference/integrations/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">集成</span></a></li><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/developer-guide/component-reference/assets-and-packages/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">资产和包</span></a></li></ul></details></li><li class="astro-rmhv4bp6"><details class="astro-rmhv4bp6"><summary class="astro-rmhv4bp6"><span class="group-label astro-rmhv4bp6"><span class="large astro-rmhv4bp6">开发</span></span><svg aria-hidden="true" class="caret astro-rmhv4bp6 astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="33"></sl-sidebar-restore><ul class="astro-rmhv4bp6"><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/developer-guide/development/environment/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">开发环境</span></a></li><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/developer-guide/development/contributing/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">贡献</span></a></li><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/developer-guide/development/translations/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">翻译</span></a></li><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/developer-guide/development/packaging/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">包装</span></a></li></ul></details></li></ul></details></li><li class="astro-rmhv4bp6"><a href="/zh-cn/docs/license/" class="large astro-rmhv4bp6"><span class="astro-rmhv4bp6">许可证</span></a></li></ul><script aria-hidden="true">
+		(() => {
+			const scroller = document.getElementById('starlight__sidebar');
+			if (!window._starlightScrollRestore || !scroller) return;
+			scroller.scrollTop = window._starlightScrollRestore;
+			delete window._starlightScrollRestore;
+		})();
+	</script></sl-sidebar-state-persist><div class="md:sl-hidden"><div class="mobile-preferences sl-flex astro-p4azlveh"><div class="social-icons astro-p4azlveh"><a href="https://github.com/orgs/argvus" rel="me" class="sl-flex astro-n2mnl6yq"><span class="sr-only astro-n2mnl6yq">GitHub</span><svg aria-hidden="true" class="astro-n2mnl6yq astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.08 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3Z"/></svg></a></div><starlight-version-select class="astro-xb5imcnt"><label class="astro-xb5imcnt"><span class="sr-only astro-xb5imcnt">Select version</span><svg aria-hidden="true" class="icon label-icon astro-xb5imcnt astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M11.328 0.198L11.328 0.198L12.924 0.198Q13.260 0.240 13.848 0.303Q14.436 0.366 14.772 0.450L14.772 0.450Q17.124 1.038 19.098 2.424L19.098 2.424Q20.694 3.642 21.576 5.028L21.576 5.028Q23.298 7.296 23.676 10.278L23.676 10.278Q23.676 10.404 23.739 10.698Q23.802 10.992 23.802 11.202L23.802 11.202L23.802 12.924Q23.760 13.176 23.697 13.659Q23.634 14.142 23.550 14.352L23.550 14.352Q22.920 16.914 21.597 18.804Q20.274 20.694 18.048 22.122L18.048 22.122Q16.788 22.794 15.822 23.130L15.822 23.130Q14.604 23.592 13.428 23.676L13.428 23.676Q13.302 23.676 13.050 23.739Q12.798 23.802 12.672 23.802L12.672 23.802L10.950 23.802Q10.698 23.760 10.215 23.697Q9.732 23.634 9.522 23.550L9.522 23.550Q6.960 22.920 5.070 21.597Q3.180 20.274 1.752 18.048L1.752 18.048Q1.080 16.788 0.744 15.822L0.744 15.822Q0.282 14.604 0.198 13.428L0.198 13.428Q0.282 13.344 0.240 13.071Q0.198 12.798 0.198 12.672L0.198 12.672L0.198 11.076Q0.240 10.740 0.303 10.152Q0.366 9.564 0.450 9.228L0.450 9.228Q1.038 6.876 2.424 4.902L2.424 4.902Q3.642 3.138 5.952 1.752L5.952 1.752Q8.052 0.492 10.278 0.324L10.278 0.324Q10.488 0.324 10.824 0.261Q11.160 0.198 11.328 0.198ZM2.172 12.252L2.172 12.252Q2.214 14.898 3.579 17.124Q4.944 19.350 7.212 20.673Q9.480 21.996 12.168 21.975Q14.856 21.954 17.145 20.589Q19.434 19.224 20.736 16.872Q22.038 14.520 21.996 11.748L21.996 11.748Q21.912 9.144 20.526 6.918Q19.140 4.692 16.872 3.432L16.872 3.432Q14.478 2.088 11.748 2.172L11.748 2.172Q9.144 2.214 6.918 3.558Q4.692 4.902 3.432 7.170L3.432 7.170Q2.088 9.522 2.172 12.252ZM12.546 11.958L12.546 12Q12.672 11.874 12.987 11.685Q13.302 11.496 13.428 11.328L13.428 11.328Q15.822 9.774 16.872 8.976L16.872 8.976L16.998 8.892Q17.124 8.808 17.124 8.724L17.124 8.724Q17.292 8.514 17.565 8.577Q17.838 8.640 18.027 8.829Q18.216 9.018 18.174 9.291Q18.132 9.564 17.922 9.774L17.922 9.774L15.780 11.244Q14.352 12.210 13.722 12.798L13.722 12.798L12.252 13.848Q11.958 14.016 11.643 13.890Q11.328 13.764 11.328 13.428L11.328 13.428L11.328 4.902Q11.328 4.272 11.874 4.272L11.874 4.272Q12.084 4.146 12.315 4.314Q12.546 4.482 12.546 4.776L12.546 4.776L12.546 12L12.546 11.958Z"/></svg><select value="current" autocomplete="off" class="astro-xb5imcnt"><option selected value="/zh-cn/docs/argvus-ferret/" class="astro-xb5imcnt">Latest</option><option value="/zh-cn/0.1.0/docs/argvus-ferret/" class="astro-xb5imcnt">v0.1.0</option></select><svg aria-hidden="true" class="icon caret-icon astro-xb5imcnt astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg></label></starlight-version-select><starlight-theme-select><label style="--sl-select-width: 6.25em" class="astro-2z5xp7gb"><span class="sr-only astro-2z5xp7gb">选择主题</span><svg aria-hidden="true" class="icon label-icon astro-2z5xp7gb astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg><select autocomplete="off" class="astro-2z5xp7gb"><option value="dark" class="astro-2z5xp7gb">深色</option><option value="light" class="astro-2z5xp7gb">浅色</option><option value="auto" selected class="astro-2z5xp7gb">自动</option></select><svg aria-hidden="true" class="icon caret astro-2z5xp7gb astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg></label></starlight-theme-select><script>
+	StarlightThemeProvider.updatePickers();
+</script><div class="docs-language-picker"><details class="docs-language-menu"><summary aria-label="Change language" aria-haspopup="listbox"><span class="docs-language-current-flag" aria-hidden="true">🇨🇳</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 6 4.5 4 4.5-4"></path></svg></summary><div class="docs-language-popover"><label class="docs-language-search"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"></circle><path d="m13 13 4 4"></path></svg><input type="search" placeholder="Search languages…" aria-label="Search languages" autocomplete="off" data-docs-language-search></label><div class="docs-language-options" role="listbox" aria-label="Languages"><a class="docs-language-option" href="/ar/docs/argvus-ferret/" role="option" aria-selected="false" data-docs-language-option data-search="Arabic العربية ar"><span class="docs-language-flag" aria-hidden="true">🇸🇦</span><span>العربية</span></a><a class="docs-language-option" href="/bn/docs/argvus-ferret/" role="option" aria-selected="false" data-docs-language-option data-search="Bengali বাংলা bn"><span class="docs-language-flag" aria-hidden="true">🇧🇩</span><span>বাংলা</span></a><a class="docs-language-option" href="/zh-cn/docs/argvus-ferret/" role="option" aria-selected="true" aria-current="page" data-docs-language-option data-search="Chinese 中文 zh-cn"><span class="docs-language-flag" aria-hidden="true">🇨🇳</span><span>中文</span></a><a class="docs-language-option" href="/docs/argvus-ferret/" role="option" aria-selected="false" data-docs-language-option data-search="English English root"><span class="docs-language-flag" aria-hidden="true">🇬🇧</span><span>English</span></a><a class="docs-language-option" href="/fr/docs/argvus-ferret/" role="option" aria-selected="false" data-docs-language-option data-search="French Français fr"><span class="docs-language-flag" aria-hidden="true">🇫🇷</span><span>Français</span></a><a class="docs-language-option" href="/de/docs/argvus-ferret/" role="option" aria-selected="false" data-docs-language-option data-search="German Deutsch de"><span class="docs-language-flag" aria-hidden="true">🇩🇪</span><span>Deutsch</span></a><a class="docs-language-option" href="/hi/docs/argvus-ferret/" role="option" aria-selected="false" data-docs-language-option data-search="Hindi हिन्दी hi"><span class="docs-language-flag" aria-hidden="true">🇮🇳</span><span>हिन्दी</span></a><a class="docs-language-option" href="/id/docs/argvus-ferret/" role="option" aria-selected="false" data-docs-language-option data-search="Indonesian Bahasa Indonesia id"><span class="docs-language-flag" aria-hidden="true">🇮🇩</span><span>Bahasa Indonesia</span></a><a class="docs-language-option" href="/it/docs/argvus-ferret/" role="option" aria-selected="false" data-docs-language-option data-search="Italian Italiano it"><span class="docs-language-flag" aria-hidden="true">🇮🇹</span><span>Italiano</span></a><a class="docs-language-option" href="/ja/docs/argvus-ferret/" role="option" aria-selected="false" data-docs-language-option data-search="Japanese 日本語 ja"><span class="docs-language-flag" aria-hidden="true">🇯🇵</span><span>日本語</span></a><a class="docs-language-option" href="/ko/docs/argvus-ferret/" role="option" aria-selected="false" data-docs-language-option data-search="Korean 한국어 ko"><span class="docs-language-flag" aria-hidden="true">🇰🇷</span><span>한국어</span></a><a class="docs-language-option" href="/pt/docs/argvus-ferret/" role="option" aria-selected="false" data-docs-language-option data-search="Portuguese (Brazil) Português (Brasil) pt"><span class="docs-language-flag" aria-hidden="true">🇧🇷</span><span>Português (Brasil)</span></a><a class="docs-language-option" href="/pt-pt/docs/argvus-ferret/" role="option" aria-selected="false" data-docs-language-option data-search="Portuguese (Portugal) Português (Portugal) pt-pt"><span class="docs-language-flag" aria-hidden="true">🇵🇹</span><span>Português (Portugal)</span></a><a class="docs-language-option" href="/ru/docs/argvus-ferret/" role="option" aria-selected="false" data-docs-language-option data-search="Russian Русский ru"><span class="docs-language-flag" aria-hidden="true">🇷🇺</span><span>Русский</span></a><a class="docs-language-option" href="/es/docs/argvus-ferret/" role="option" aria-selected="false" data-docs-language-option data-search="Spanish Español es"><span class="docs-language-flag" aria-hidden="true">🇪🇸</span><span>Español</span></a><a class="docs-language-option" href="/tr/docs/argvus-ferret/" role="option" aria-selected="false" data-docs-language-option data-search="Turkish Türkçe tr"><span class="docs-language-flag" aria-hidden="true">🇹🇷</span><span>Türkçe</span></a><a class="docs-language-option" href="/ur/docs/argvus-ferret/" role="option" aria-selected="false" data-docs-language-option data-search="Urdu اردو ur"><span class="docs-language-flag" aria-hidden="true">🇵🇰</span><span>اردو</span></a><a class="docs-language-option" href="/vi/docs/argvus-ferret/" role="option" aria-selected="false" data-docs-language-option data-search="Vietnamese Tiếng Việt vi"><span class="docs-language-flag" aria-hidden="true">🇻🇳</span><span>Tiếng Việt</span></a><p class="docs-language-empty" data-docs-language-empty hidden>No languages found.</p></div></div></details></div></div></div></div></sl-sidebar-pane></nav><div class="main-frame astro-yntsjkba"><script type="module">var e=document.getElementById(`starlight__sidebar`),t=e?.querySelector(`sl-sidebar-state-persist`),n=`sl-sidebar-state`,r=()=>{let r=[],i=t?.dataset.hash||``;try{let e=sessionStorage.getItem(n),t=JSON.parse(e||`{}`);Array.isArray(t.open)&&t.hash===i&&(r=t.open)}catch{}return{hash:i,open:r,scroll:e?.scrollTop||0}},i=e=>{try{sessionStorage.setItem(n,JSON.stringify(e))}catch{}},a=()=>i(r()),o=(e,t)=>{let n=r();n.open[t]=e,i(n)};t?.addEventListener(`click`,e=>{if(!(e.target instanceof Element))return;let t=e.target.closest(`summary`)?.closest(`details`);if(!t)return;let n=t.querySelector(`sl-sidebar-restore`),r=parseInt(n?.dataset.index||``);isNaN(r)||o(!t.open,r)}),addEventListener(`visibilitychange`,()=>{document.visibilityState===`hidden`&&a()});</script><div class="lg:sl-flex astro-lrzkfocr"><aside class="right-sidebar-container print:hidden astro-lrzkfocr"><div class="right-sidebar astro-lrzkfocr"><div class="lg:sl-hidden astro-qok35upx"><mobile-starlight-toc data-min-h="2" data-max-h="3" class="astro-66cqc7ze"><nav aria-labelledby="starlight__on-this-page--mobile" class="astro-66cqc7ze"><details id="starlight__mobile-toc" class="astro-66cqc7ze"><summary id="starlight__on-this-page--mobile" class="sl-flex astro-66cqc7ze"><span class="toggle sl-flex astro-66cqc7ze">本页内容<svg aria-hidden="true" class="caret astro-66cqc7ze astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></span><span class="display-current astro-66cqc7ze"></span></summary><div class="dropdown astro-66cqc7ze"><ul class="isMobile astro-jugkfwgx" style="--depth: 0;"><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#_top" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">概述</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#软件包" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">软件包</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#gpu-加速" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">GPU 加速</span></a><ul class="isMobile astro-jugkfwgx" style="--depth: 1;"><li style="--depth: 1;" class="astro-jugkfwgx"><a href="#使用-vulkan-的-llamacpp" style="--depth: 1;" class="astro-jugkfwgx"><span style="--depth: 1;" class="astro-jugkfwgx">使用 Vulkan 的 llama.cpp</span></a></li><li style="--depth: 1;" class="astro-jugkfwgx"><a href="#ollama" style="--depth: 1;" class="astro-jugkfwgx"><span style="--depth: 1;" class="astro-jugkfwgx">Ollama</span></a></li><li style="--depth: 1;" class="astro-jugkfwgx"><a href="#示例gtx-750-ti" style="--depth: 1;" class="astro-jugkfwgx"><span style="--depth: 1;" class="astro-jugkfwgx">示例：GTX 750 Ti</span></a></li></ul></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#获取模型" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">获取模型</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#模式" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">模式</span></a><ul class="isMobile astro-jugkfwgx" style="--depth: 1;"><li style="--depth: 1;" class="astro-jugkfwgx"><a href="#工具" style="--depth: 1;" class="astro-jugkfwgx"><span style="--depth: 1;" class="astro-jugkfwgx">工具</span></a></li><li style="--depth: 1;" class="astro-jugkfwgx"><a href="#argvus-与-mcp-工具" style="--depth: 1;" class="astro-jugkfwgx"><span style="--depth: 1;" class="astro-jugkfwgx"><span class="argvus-wordmark" translate="no">ARGVUS</span> 与 MCP 工具</span></a></li><li style="--depth: 1;" class="astro-jugkfwgx"><a href="#项目钩子" style="--depth: 1;" class="astro-jugkfwgx"><span style="--depth: 1;" class="astro-jugkfwgx">项目钩子</span></a></li></ul></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#智能体" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">智能体</span></a><ul class="isMobile astro-jugkfwgx" style="--depth: 1;"><li style="--depth: 1;" class="astro-jugkfwgx"><a href="#项目智能体" style="--depth: 1;" class="astro-jugkfwgx"><span style="--depth: 1;" class="astro-jugkfwgx">项目智能体</span></a></li><li style="--depth: 1;" class="astro-jugkfwgx"><a href="#委派" style="--depth: 1;" class="astro-jugkfwgx"><span style="--depth: 1;" class="astro-jugkfwgx">委派</span></a></li></ul></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#键盘" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">键盘</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#命令" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">命令</span></a><ul class="isMobile astro-jugkfwgx" style="--depth: 1;"><li style="--depth: 1;" class="astro-jugkfwgx"><a href="#checkpoints" style="--depth: 1;" class="astro-jugkfwgx"><span style="--depth: 1;" class="astro-jugkfwgx">Checkpoints</span></a></li><li style="--depth: 1;" class="astro-jugkfwgx"><a href="#benchmark" style="--depth: 1;" class="astro-jugkfwgx"><span style="--depth: 1;" class="astro-jugkfwgx">Benchmark</span></a></li></ul></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#无界面模式" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">无界面模式</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#推理设置" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">推理设置</span></a><ul class="isMobile astro-jugkfwgx" style="--depth: 1;"><li style="--depth: 1;" class="astro-jugkfwgx"><a href="#set-命令" style="--depth: 1;" class="astro-jugkfwgx"><span style="--depth: 1;" class="astro-jugkfwgx">/set 命令</span></a></li><li style="--depth: 1;" class="astro-jugkfwgx"><a href="#设置界面" style="--depth: 1;" class="astro-jugkfwgx"><span style="--depth: 1;" class="astro-jugkfwgx">设置界面</span></a></li><li style="--depth: 1;" class="astro-jugkfwgx"><a href="#启动设置llamacpp" style="--depth: 1;" class="astro-jugkfwgx"><span style="--depth: 1;" class="astro-jugkfwgx">启动设置（llama.cpp）</span></a></li><li style="--depth: 1;" class="astro-jugkfwgx"><a href="#采样设置llamacpp-和-ollama" style="--depth: 1;" class="astro-jugkfwgx"><span style="--depth: 1;" class="astro-jugkfwgx">采样设置（llama.cpp 和 Ollama）</span></a></li><li style="--depth: 1;" class="astro-jugkfwgx"><a href="#ollama-设置" style="--depth: 1;" class="astro-jugkfwgx"><span style="--depth: 1;" class="astro-jugkfwgx">Ollama 设置</span></a></li><li style="--depth: 1;" class="astro-jugkfwgx"><a href="#代理设置plan-与-build" style="--depth: 1;" class="astro-jugkfwgx"><span style="--depth: 1;" class="astro-jugkfwgx">代理设置（Plan 与 Build）</span></a></li><li style="--depth: 1;" class="astro-jugkfwgx"><a href="#shell-设置build" style="--depth: 1;" class="astro-jugkfwgx"><span style="--depth: 1;" class="astro-jugkfwgx">Shell 设置（Build）</span></a></li><li style="--depth: 1;" class="astro-jugkfwgx"><a href="#由-ferret-管理的参数" style="--depth: 1;" class="astro-jugkfwgx"><span style="--depth: 1;" class="astro-jugkfwgx">由 Ferret 管理的参数</span></a></li><li style="--depth: 1;" class="astro-jugkfwgx"><a href="#推理" style="--depth: 1;" class="astro-jugkfwgx"><span style="--depth: 1;" class="astro-jugkfwgx">推理</span></a></li><li style="--depth: 1;" class="astro-jugkfwgx"><a href="#速度与上下文" style="--depth: 1;" class="astro-jugkfwgx"><span style="--depth: 1;" class="astro-jugkfwgx">速度与上下文</span></a></li></ul></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#权限" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">权限</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#文件与配置" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">文件与配置</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#故障排除" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">故障排除</span></a></li></ul></div></details></nav></mobile-starlight-toc><script type="module" src="/_astro/MobileTableOfContents.astro_astro_type_script_index_0_lang.C3fM4Kra.js"></script></div><div class="right-sidebar-panel sl-hidden lg:sl-block astro-qok35upx"><div class="sl-container astro-qok35upx"><starlight-toc data-min-h="2" data-max-h="3"><nav aria-labelledby="starlight__on-this-page"><h2 id="starlight__on-this-page">本页内容</h2><ul class="astro-jugkfwgx" style="--depth: 0;"><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#_top" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">概述</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#软件包" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">软件包</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#gpu-加速" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">GPU 加速</span></a><ul class="astro-jugkfwgx" style="--depth: 1;"><li style="--depth: 1;" class="astro-jugkfwgx"><a href="#使用-vulkan-的-llamacpp" style="--depth: 1;" class="astro-jugkfwgx"><span style="--depth: 1;" class="astro-jugkfwgx">使用 Vulkan 的 llama.cpp</span></a></li><li style="--depth: 1;" class="astro-jugkfwgx"><a href="#ollama" style="--depth: 1;" class="astro-jugkfwgx"><span style="--depth: 1;" class="astro-jugkfwgx">Ollama</span></a></li><li style="--depth: 1;" class="astro-jugkfwgx"><a href="#示例gtx-750-ti" style="--depth: 1;" class="astro-jugkfwgx"><span style="--depth: 1;" class="astro-jugkfwgx">示例：GTX 750 Ti</span></a></li></ul></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#获取模型" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">获取模型</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#模式" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">模式</span></a><ul class="astro-jugkfwgx" style="--depth: 1;"><li style="--depth: 1;" class="astro-jugkfwgx"><a href="#工具" style="--depth: 1;" class="astro-jugkfwgx"><span style="--depth: 1;" class="astro-jugkfwgx">工具</span></a></li><li style="--depth: 1;" class="astro-jugkfwgx"><a href="#argvus-与-mcp-工具" style="--depth: 1;" class="astro-jugkfwgx"><span style="--depth: 1;" class="astro-jugkfwgx"><span class="argvus-wordmark" translate="no">ARGVUS</span> 与 MCP 工具</span></a></li><li style="--depth: 1;" class="astro-jugkfwgx"><a href="#项目钩子" style="--depth: 1;" class="astro-jugkfwgx"><span style="--depth: 1;" class="astro-jugkfwgx">项目钩子</span></a></li></ul></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#智能体" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">智能体</span></a><ul class="astro-jugkfwgx" style="--depth: 1;"><li style="--depth: 1;" class="astro-jugkfwgx"><a href="#项目智能体" style="--depth: 1;" class="astro-jugkfwgx"><span style="--depth: 1;" class="astro-jugkfwgx">项目智能体</span></a></li><li style="--depth: 1;" class="astro-jugkfwgx"><a href="#委派" style="--depth: 1;" class="astro-jugkfwgx"><span style="--depth: 1;" class="astro-jugkfwgx">委派</span></a></li></ul></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#键盘" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">键盘</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#命令" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">命令</span></a><ul class="astro-jugkfwgx" style="--depth: 1;"><li style="--depth: 1;" class="astro-jugkfwgx"><a href="#checkpoints" style="--depth: 1;" class="astro-jugkfwgx"><span style="--depth: 1;" class="astro-jugkfwgx">Checkpoints</span></a></li><li style="--depth: 1;" class="astro-jugkfwgx"><a href="#benchmark" style="--depth: 1;" class="astro-jugkfwgx"><span style="--depth: 1;" class="astro-jugkfwgx">Benchmark</span></a></li></ul></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#无界面模式" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">无界面模式</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#推理设置" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">推理设置</span></a><ul class="astro-jugkfwgx" style="--depth: 1;"><li style="--depth: 1;" class="astro-jugkfwgx"><a href="#set-命令" style="--depth: 1;" class="astro-jugkfwgx"><span style="--depth: 1;" class="astro-jugkfwgx">/set 命令</span></a></li><li style="--depth: 1;" class="astro-jugkfwgx"><a href="#设置界面" style="--depth: 1;" class="astro-jugkfwgx"><span style="--depth: 1;" class="astro-jugkfwgx">设置界面</span></a></li><li style="--depth: 1;" class="astro-jugkfwgx"><a href="#启动设置llamacpp" style="--depth: 1;" class="astro-jugkfwgx"><span style="--depth: 1;" class="astro-jugkfwgx">启动设置（llama.cpp）</span></a></li><li style="--depth: 1;" class="astro-jugkfwgx"><a href="#采样设置llamacpp-和-ollama" style="--depth: 1;" class="astro-jugkfwgx"><span style="--depth: 1;" class="astro-jugkfwgx">采样设置（llama.cpp 和 Ollama）</span></a></li><li style="--depth: 1;" class="astro-jugkfwgx"><a href="#ollama-设置" style="--depth: 1;" class="astro-jugkfwgx"><span style="--depth: 1;" class="astro-jugkfwgx">Ollama 设置</span></a></li><li style="--depth: 1;" class="astro-jugkfwgx"><a href="#代理设置plan-与-build" style="--depth: 1;" class="astro-jugkfwgx"><span style="--depth: 1;" class="astro-jugkfwgx">代理设置（Plan 与 Build）</span></a></li><li style="--depth: 1;" class="astro-jugkfwgx"><a href="#shell-设置build" style="--depth: 1;" class="astro-jugkfwgx"><span style="--depth: 1;" class="astro-jugkfwgx">Shell 设置（Build）</span></a></li><li style="--depth: 1;" class="astro-jugkfwgx"><a href="#由-ferret-管理的参数" style="--depth: 1;" class="astro-jugkfwgx"><span style="--depth: 1;" class="astro-jugkfwgx">由 Ferret 管理的参数</span></a></li><li style="--depth: 1;" class="astro-jugkfwgx"><a href="#推理" style="--depth: 1;" class="astro-jugkfwgx"><span style="--depth: 1;" class="astro-jugkfwgx">推理</span></a></li><li style="--depth: 1;" class="astro-jugkfwgx"><a href="#速度与上下文" style="--depth: 1;" class="astro-jugkfwgx"><span style="--depth: 1;" class="astro-jugkfwgx">速度与上下文</span></a></li></ul></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#权限" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">权限</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#文件与配置" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">文件与配置</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#故障排除" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">故障排除</span></a></li></ul></nav></starlight-toc><script type="module" src="/_astro/TableOfContents.astro_astro_type_script_index_0_lang.BpJaGz7G.js"></script></div></div></div></aside><div class="main-pane astro-lrzkfocr"><main data-pagefind-body class="astro-g5ptsecz" lang="zh-CN" dir="ltr"><div class="content-panel astro-a7po4psb"><div class="sl-container astro-a7po4psb"><h1 id="_top" class="astro-bebwqqxs"><span class="argvus-wordmark" translate="no">ARGVUS</span> Ferret</h1></div></div><div class="content-panel astro-a7po4psb"><div class="sl-container astro-a7po4psb"><div class="sl-markdown-content"><div class="sl-heading-wrapper level-h1"><h1 id="argvus-ferret"><span class="argvus-wordmark" translate="no">ARGVUS</span> Ferret</h1><a class="sl-anchor-link" href="#argvus-ferret"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “<span class="argvus-wordmark" translate="no">ARGVUS</span> Ferret”</span></a></div>
+<p>当 <span class="argvus-wordmark" translate="no">ARGVUS</span> Ferret 随 <code dir="auto">argvus-ai</code> 一起安装时，它会首先出现在 AI 代理菜单中。</p>
+<p><span class="argvus-wordmark" translate="no">ARGVUS</span> Ferret 是一个在终端中与本地语言模型对话的应用。它用 llama.cpp 运行 GGUF 模型，也可以运行安装在 Ollama 中的模型。推理只在你的电脑上进行：Ferret 只通过回环接口与运行时通信，并拒绝 Ollama 的云端模型。</p>
+<div class="expressive-code"><link rel="stylesheet" href="/_astro/ec.w36nc.css"><script type="module" src="/_astro/ec.0vx5m.js"></script><figure class="frame is-terminal not-content"><figcaption class="header"><span class="title"></span><span class="sr-only">终端窗口</span></figcaption><pre data-language="bash"><code><div class="ec-line"><div class="code"><span style="--0:#82AAFF;--1:#3B61B0">argvus</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">ferret</span></div></div><div class="ec-line"><div class="code"><span style="--0:#82AAFF;--1:#3B61B0">argvus</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">ferret</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">--workspace</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">/path/to/project</span></div></div><div class="ec-line"><div class="code"><span style="--0:#82AAFF;--1:#3B61B0">argvus</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">ferret</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">--help</span></div></div><div class="ec-line"><div class="code"><span style="--0:#82AAFF;--1:#3B61B0">argvus</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">ferret</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">-p</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#ECC48D;--1:#984E4D">审查未提交的更改</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">--agent</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">reviewer</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">--permission</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">read-only</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="复制到剪贴板" data-copied="复制成功！" data-code="argvus ferretargvus ferret --workspace /path/to/projectargvus ferret --helpargvus ferret -p &quot;审查未提交的更改&quot; --agent reviewer --permission read-only"><div></div></button></div></figure></div>
+<p><code dir="auto">--workspace</code> 会打开一个项目目录，Plan 和 Build 可以读取和修改其中的文件。如果在终端之外启动 Ferret，例如从启动器启动，它会在终端窗口中打开。</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="软件包">软件包</h2><a class="sl-anchor-link" href="#软件包"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “软件包”</span></a></div>
+<div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0">
+<table>
+<thead>
+<tr>
+<th>软件包</th>
+<th>必需</th>
+<th>提供</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">argvus</code></td>
+<td>是</td>
+<td><code dir="auto">argvus ferret</code> 命令，用于启动 Ferret。Ferret 不包含在此软件包中：缺少时，命令会停止并说明安装方法。</td>
+</tr>
+<tr>
+<td><code dir="auto">argvus-ai</code></td>
+<td>是</td>
+<td>依赖 <code dir="auto">argvus-ferret</code>，因此安装它会一并安装 Ferret。它还会把 Ferret 加入 AI 代理菜单。</td>
+</tr>
+<tr>
+<td><code dir="auto">argvus-ferret</code></td>
+<td>是</td>
+<td>Ferret 程序、其桌面条目、图标和翻译。依赖 <code dir="auto">argvus</code>、<code dir="auto">llama-cpp</code>、<code dir="auto">ollama</code> 0.40 或更高版本以及 <code dir="auto">bubblewrap</code>。</td>
+</tr>
+<tr>
+<td><code dir="auto">llama-cpp</code></td>
+<td>是</td>
+<td>运行 GGUF 模型的 <code dir="auto">llama-server</code>，以及 <code dir="auto">llama-cli</code>。</td>
+</tr>
+<tr>
+<td><code dir="auto">ggml</code></td>
+<td>是</td>
+<td>llama.cpp 的张量库及其 CPU 后端。随 <code dir="auto">llama-cpp</code> 一起安装。</td>
+</tr>
+<tr>
+<td><code dir="auto">ollama</code></td>
+<td>是</td>
+<td>Ollama 运行时和 <code dir="auto">ollama</code> 命令。</td>
+</tr>
+<tr>
+<td><code dir="auto">bubblewrap</code></td>
+<td>是</td>
+<td>Build 所执行命令的沙盒。</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="expressive-code"><figure class="frame is-terminal not-content"><figcaption class="header"><span class="title"></span><span class="sr-only">终端窗口</span></figcaption><pre data-language="bash"><code><div class="ec-line"><div class="code"><span style="--0:#82AAFF;--1:#3B61B0">sudo</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">pacman</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">-S</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">--needed</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">argvus-ai</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="复制到剪贴板" data-copied="复制成功！" data-code="sudo pacman -S --needed argvus-ai"><div></div></button></div></figure></div>
+<p><code dir="auto">llama-cpp</code>、<code dir="auto">ollama</code> 和 <code dir="auto">bubblewrap</code> 作为 <code dir="auto">argvus-ferret</code> 的依赖一并安装。</p>
+<p>没有 GPU 后端时，两个运行时都在 CPU 上运行。卸载 <code dir="auto">argvus-ai</code> 会保留会话和模型。</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="gpu-加速">GPU 加速</h2><a class="sl-anchor-link" href="#gpu-加速"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “GPU 加速”</span></a></div>
+<div class="sl-heading-wrapper level-h3"><h3 id="使用-vulkan-的-llamacpp">使用 Vulkan 的 llama.cpp</h3><a class="sl-anchor-link" href="#使用-vulkan-的-llamacpp"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “使用 Vulkan 的 llama.cpp”</span></a></div>
+<p>Vulkan 支持 AMD、Intel 和 NVIDIA GPU。请安装 llama.cpp 的 Vulkan 后端、Vulkan 加载器和你的 GPU 驱动。</p>
+<div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0">
+<table>
+<thead>
+<tr>
+<th>软件包</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">ggml-vulkan</code></td>
+<td>llama.cpp 的 Vulkan 后端。依赖 <code dir="auto">ggml</code> 和 <code dir="auto">vulkan-icd-loader</code>。</td>
+</tr>
+<tr>
+<td><code dir="auto">vulkan-icd-loader</code></td>
+<td>Vulkan 加载器，用于查找已安装的 Vulkan 驱动。</td>
+</tr>
+<tr>
+<td><code dir="auto">vulkan-radeon</code></td>
+<td>AMD GPU 的 Vulkan 驱动。</td>
+</tr>
+<tr>
+<td><code dir="auto">vulkan-intel</code></td>
+<td>Intel GPU 的 Vulkan 驱动。</td>
+</tr>
+<tr>
+<td><code dir="auto">nvidia-utils</code></td>
+<td>使用专有驱动的 NVIDIA GPU 的 Vulkan 驱动。</td>
+</tr>
+<tr>
+<td><code dir="auto">vulkan-nouveau</code></td>
+<td>使用开源 Nouveau 驱动的 NVIDIA GPU 的 Vulkan 驱动。</td>
+</tr>
+<tr>
+<td><code dir="auto">vulkan-tools</code></td>
+<td>可选。提供用于检查驱动的 <code dir="auto">vulkaninfo</code>。</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="expressive-code"><figure class="frame is-terminal not-content"><figcaption class="header"><span class="title"></span><span class="sr-only">终端窗口</span></figcaption><pre data-language="bash"><code><div class="ec-line"><div class="code"><span style="--0:#82AAFF;--1:#3B61B0">sudo</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">pacman</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">-S</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">--needed</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">ggml-vulkan</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">vulkan-icd-loader</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">vulkan-radeon</span><span style="--0:#D6DEEB;--1:#403F53">   </span><span style="--0:#919F9F;--1:#5F636F"># AMD</span></div></div><div class="ec-line"><div class="code"><span style="--0:#82AAFF;--1:#3B61B0">sudo</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">pacman</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">-S</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">--needed</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">ggml-vulkan</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">vulkan-icd-loader</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">vulkan-intel</span><span style="--0:#D6DEEB;--1:#403F53">    </span><span style="--0:#919F9F;--1:#5F636F"># Intel</span></div></div><div class="ec-line"><div class="code"><span style="--0:#82AAFF;--1:#3B61B0">sudo</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">pacman</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">-S</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">--needed</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">ggml-vulkan</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">vulkan-icd-loader</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">nvidia-utils</span><span style="--0:#D6DEEB;--1:#403F53">    </span><span style="--0:#919F9F;--1:#5F636F"># NVIDIA</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="复制到剪贴板" data-copied="复制成功！" data-code="sudo pacman -S --needed ggml-vulkan vulkan-icd-loader vulkan-radeon   # AMDsudo pacman -S --needed ggml-vulkan vulkan-icd-loader vulkan-intel    # Intelsudo pacman -S --needed ggml-vulkan vulkan-icd-loader nvidia-utils    # NVIDIA"><div></div></button></div></figure></div>
+<p>检查 GPU 是否可见：</p>
+<div class="expressive-code"><figure class="frame is-terminal not-content"><figcaption class="header"><span class="title"></span><span class="sr-only">终端窗口</span></figcaption><pre data-language="bash"><code><div class="ec-line"><div class="code"><span style="--0:#82AAFF;--1:#3B61B0">vulkaninfo</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">--summary</span></div></div><div class="ec-line"><div class="code"><span style="--0:#82AAFF;--1:#3B61B0">llama-server</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">--list-devices</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="复制到剪贴板" data-copied="复制成功！" data-code="vulkaninfo --summaryllama-server --list-devices"><div></div></button></div></figure></div>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="text"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Available devices:</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">Vulkan0: NVIDIA GeForce GTX 750 Ti (2294 MiB, 1030 MiB free)</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="复制到剪贴板" data-copied="复制成功！" data-code="Available devices:  Vulkan0: NVIDIA GeForce GTX 750 Ti (2294 MiB, 1030 MiB free)"><div></div></button></div></figure></div>
+<p>在 Ferret 中，<code dir="auto">/devices</code> 会显示同样的设备列表、llama.cpp 和 Ollama 的版本以及系统内存。选择设备以及放到该设备上的模型层数：</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="text"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">/set --device=Vulkan0 -ngl=all</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="复制到剪贴板" data-copied="复制成功！" data-code="/set --device=Vulkan0 -ngl=all"><div></div></button></div></figure></div>
+<p>如果模型放不进显存，请减少层数，例如 <code dir="auto">-ngl=20</code>。其余层在 CPU 上运行。<code dir="auto">--device=none</code> 只使用 CPU。未设置设备时由 llama.cpp 自动选择；如果此时 <code dir="auto">llama-server</code> 无法启动，Ferret 会建议使用 <code dir="auto">--device=none</code> 或指定设备。</p>
+<p><code dir="auto">ggml</code> 还列出了其他可选后端：<code dir="auto">ggml-cuda</code>（NVIDIA CUDA）、<code dir="auto">ggml-hip</code>（AMD ROCm）、<code dir="auto">ggml-blas</code>（CPU 上的 BLAS）和 <code dir="auto">ggml-openvino</code>（OpenVINO）。</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="ollama">Ollama</h3><a class="sl-anchor-link" href="#ollama"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Ollama”</span></a></div>
+<p><code dir="auto">ollama-vulkan</code> 为 Ollama 增加 Vulkan 加速。它依赖 <code dir="auto">ollama</code> 和 <code dir="auto">vulkan-icd-loader</code>，使用上面列出的相同驱动。Arch Linux 还提供用于 NVIDIA CUDA 的 <code dir="auto">ollama-cuda</code> 和用于 AMD ROCm 的 <code dir="auto">ollama-rocm</code>。</p>
+<div class="expressive-code"><figure class="frame is-terminal not-content"><figcaption class="header"><span class="title"></span><span class="sr-only">终端窗口</span></figcaption><pre data-language="bash"><code><div class="ec-line"><div class="code"><span style="--0:#82AAFF;--1:#3B61B0">sudo</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">pacman</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">-S</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">--needed</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">ollama-vulkan</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="复制到剪贴板" data-copied="复制成功！" data-code="sudo pacman -S --needed ollama-vulkan"><div></div></button></div></figure></div>
+<p>Ferret 使用 <code dir="auto">127.0.0.1:11434</code> 上的 Ollama 服务。如果服务未运行，Ferret 会启动 <code dir="auto">ollama serve</code>，禁用云端模型并且一次只加载一个模型，退出时再将其停止。要让 Ollama 持续运行，请用 <code dir="auto">sudo systemctl enable --now ollama</code> 启用其服务。放到 GPU 上的层数由 Ollama 决定；<code dir="auto">/set -ngl=N</code> 可为 Ollama 模型设置 <code dir="auto">num_gpu</code>。</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="示例gtx-750-ti">示例：GTX 750 Ti</h3><a class="sl-anchor-link" href="#示例gtx-750-ti"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “示例：GTX 750 Ti”</span></a></div>
+<p>使用 GTX 750 Ti（2 GiB）和 Qwen2.5 3B Q4_K_M 时，设置 <code dir="auto">Vulkan0</code>、3 个 GPU 层、4 个线程、2048 的上下文和 0.7 的温度：</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="text"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">/set --device=Vulkan0 -ngl=3 -t=4 -c=2048 --temp=0.7</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="复制到剪贴板" data-copied="复制成功！" data-code="/set --device=Vulkan0 -ngl=3 -t=4 -c=2048 --temp=0.7"><div></div></button></div></figure></div>
+<p>在 llama.cpp 中相同的设置为 <code dir="auto">llama-cli -m model.gguf --device Vulkan0 -ngl 3 -t 4 -c 2048 --temp 0.7</code>。设置相同时，Ferret 显示的速度与 <code dir="auto">llama-cli</code> 一致。</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="获取模型">获取模型</h2><a class="sl-anchor-link" href="#获取模型"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “获取模型”</span></a></div>
+<p>用 llama.cpp 从 Hugging Face 下载 GGUF 模型。<code dir="auto">-hf</code> 选项会在首次使用时把仓库和量化版本下载到 llama.cpp 的缓存中：</p>
+<div class="expressive-code"><figure class="frame is-terminal not-content"><figcaption class="header"><span class="title"></span><span class="sr-only">终端窗口</span></figcaption><pre data-language="bash"><code><div class="ec-line"><div class="code"><span style="--0:#82AAFF;--1:#3B61B0">llama-cli</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">-hf</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">bartowski/Qwen2.5-1.5B-Instruct-GGUF:Q4_K_M</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="复制到剪贴板" data-copied="复制成功！" data-code="llama-cli -hf bartowski/Qwen2.5-1.5B-Instruct-GGUF:Q4_K_M"><div></div></button></div></figure></div>
+<p>下载 Ollama 模型：</p>
+<div class="expressive-code"><figure class="frame is-terminal not-content"><figcaption class="header"><span class="title"></span><span class="sr-only">终端窗口</span></figcaption><pre data-language="bash"><code><div class="ec-line"><div class="code"><span style="--0:#82AAFF;--1:#3B61B0">ollama</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">pull</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">qwen2.5-coder:1.5b</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="复制到剪贴板" data-copied="复制成功！" data-code="ollama pull qwen2.5-coder:1.5b"><div></div></button></div></figure></div>
+<p><code dir="auto">/model</code> 或 <code dir="auto">Alt+M</code> 打开模型选择器，其中列出：</p>
+<ul>
+<li>模型目录中的 GGUF 文件，默认为 <code dir="auto">$XDG_DATA_HOME/argvus/ferret/models/</code>（用 <code dir="auto">/storage</code> 修改）；</li>
+<li><code dir="auto">~/.cache/huggingface/hub</code>、<code dir="auto">~/.cache/llama.cpp</code> 以及 <code dir="auto">$HF_HUB_CACHE</code> 或 <code dir="auto">$HF_HOME/hub</code> 中的 GGUF 文件；</li>
+<li>用 <code dir="auto">/import</code> 添加的 GGUF 文件；</li>
+<li>正在运行的 Ollama 中的模型。</li>
+</ul>
+<p>分片的 GGUF 模型只在所有分片都存在时，以第一个分片显示一次。圆点标记当前模型。第二列显示 GGUF 描述或 Ollama 的详细信息。输入文字可筛选，Enter 选择，Esc 关闭。也可以直接输入 GGUF 的绝对路径或 Ollama 模型名称。Ferret 只使用本地 Ollama 模型：以 <code dir="auto">:cloud</code> 或 <code dir="auto">-cloud</code> 结尾的名称会被拒绝。</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="模式">模式</h2><a class="sl-anchor-link" href="#模式"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “模式”</span></a></div>
+<div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0">
+<table>
+<thead>
+<tr>
+<th>模式</th>
+<th>行为</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Chat</td>
+<td>默认模式。与 <code dir="auto">llama-cli</code> 和 <code dir="auto">ollama run</code> 一样，只发送你的消息和你设置的值，不附带工具，也不附带 Ferret 的指令。</td>
+</tr>
+<tr>
+<td>Plan</td>
+<td>列出、搜索和读取项目文件，并以 Markdown 计划作答。<code dir="auto">!</code> 命令被禁用。</td>
+</tr>
+<tr>
+<td>Build</td>
+<td>按权限级别创建和修改文件并执行命令。</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>页脚显示当前模式。Shift+Tab 依次切换模式，<code dir="auto">/chat</code>、<code dir="auto">/plan</code> 和 <code dir="auto">/build</code> 可直接选择模式。每个会话保留自己的模式；旧会话以 Chat 模式打开。给出计划后，F6 在 Build 中实施，F7 继续规划。在 Plan 和 Build 中由智能体回答，详见“智能体”。</p>
+<p>在会话中首次用某个模型执行 Plan 或 Build 轮次时，Ferret 会检查模型大小：依据 GGUF 元数据中的参数量（<code dir="auto">general.parameter_count</code> 或 <code dir="auto">general.size_label</code>）、Ollama 报告的参数规模，或模型名称中的规模，如 <code dir="auto">3B</code>。参数少于 70 亿的模型，会在每个会话中按模型显示一次警告，提示其可能无法胜任 Plan 和 Build 的文件工具，并建议使用 Chat 模式（Shift+Tab 或 <code dir="auto">/chat</code>）。Plan 和 Build 仍可使用。无界面模式下，该警告与其他警告一样输出到标准错误。</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="工具">工具</h3><a class="sl-anchor-link" href="#工具"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “工具”</span></a></div>
+<p>模型通过以下工具处理项目。Plan 可使用前四个和 <code dir="auto">delegate</code>。</p>
+<div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0">
+<table>
+<thead>
+<tr>
+<th>工具</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">read</code></td>
+<td>以带行号的形式读取文本文件，每次 400 行；模型用 <code dir="auto">offset</code> 和 <code dir="auto">limit</code> 请求后续行。</td>
+</tr>
+<tr>
+<td><code dir="auto">grep</code></td>
+<td>在项目、目录或文件中搜索正则表达式，以 <code dir="auto">路径:行: 文本</code> 形式返回，最多 200 条。</td>
+</tr>
+<tr>
+<td><code dir="auto">glob</code></td>
+<td>按路径模式查找文件，例如 <code dir="auto">src/**/*.rs</code>。</td>
+</tr>
+<tr>
+<td><code dir="auto">list</code></td>
+<td>以树状显示目录，最多三层。</td>
+</tr>
+<tr>
+<td><code dir="auto">edit</code></td>
+<td>在文件中替换一段精确文本。模型无需事先读取该文件。除非模型要求替换全部出现，否则该文本必须只出现一次。模型读取后已被改动的文件会被拒绝。模型传入空的 <code dir="auto">old_string</code> 时，会填充空文件。</td>
+</tr>
+<tr>
+<td><code dir="auto">write</code></td>
+<td>创建文件及缺少的目录，或整体替换模型已读取或写入过的文件。已存在的空文件会直接写入。模型未读取过的已有文件会被拒绝：文件不超过 2 KiB 时，其内容会返回给模型，重复调用即可替换；更长的文件须先读取。</td>
+</tr>
+<tr>
+<td><code dir="auto">delete</code></td>
+<td>删除文件。</td>
+</tr>
+<tr>
+<td><code dir="auto">shell</code></td>
+<td>按“权限”一节所述运行命令。</td>
+</tr>
+<tr>
+<td><code dir="auto">delegate</code></td>
+<td>按“智能体”一节所述，把任务交给另一个智能体。</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>同一对话的前几轮中，Ferret 用 <code dir="auto">write</code> 或 <code dir="auto">edit</code> 创建或修改的文件，只要磁盘上的内容未变，就视为已读取，因此模型无需重新读取即可修改。对模型未读取过的文件执行 <code dir="auto">edit</code>，不会使整个文件视为已读取。</p>
+<p><code dir="auto">grep</code> 和 <code dir="auto">glob</code> 会跳过被 <code dir="auto">.gitignore</code> 和 <code dir="auto">.ignore</code> 排除的文件以及二进制文件。所有工具都不跟随符号链接，也不进入 <code dir="auto">.git</code>；<code dir="auto">list</code>、<code dir="auto">grep</code> 和 <code dir="auto">glob</code> 还会跳过 <code dir="auto">target</code> 和 <code dir="auto">node_modules</code>。模型从每个结果中最多接收 16 KiB。</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="argvus-与-mcp-工具"><span class="argvus-wordmark" translate="no">ARGVUS</span> 与 MCP 工具</h3><a class="sl-anchor-link" href="#argvus-与-mcp-工具"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “<span class="argvus-wordmark" translate="no">ARGVUS</span> 与 MCP 工具”</span></a></div>
+<p>安装了 <code dir="auto">/usr/bin/argvus</code> 时，模型还有以下工具：</p>
+<div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0">
+<table>
+<thead>
+<tr>
+<th>工具</th>
+<th>作用</th>
+<th>Plan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">argvus__theme_list</code></td>
+<td>列出已安装的桌面主题（<code dir="auto">argvus theme list</code>）。</td>
+<td>是</td>
+</tr>
+<tr>
+<td><code dir="auto">argvus__theme_check</code></td>
+<td>检查项目中的主题目录（<code dir="auto">argvus theme check</code>）。</td>
+<td>是</td>
+</tr>
+<tr>
+<td><code dir="auto">argvus__diagnostics</code></td>
+<td>检查软件包文件、失败的服务、会话和 Hyprland 配置错误（<code dir="auto">argvus update verify</code>）。</td>
+<td>是</td>
+</tr>
+<tr>
+<td><code dir="auto">argvus__theme_apply</code></td>
+<td>应用已安装的主题（<code dir="auto">argvus theme apply</code>）。</td>
+<td>否</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>MCP 服务器的工具命名为 <code dir="auto">mcp__服务器__工具</code>。服务器只能在你的 <span class="argvus-wordmark" translate="no">ARGVUS</span> 设置中配置，位于 <code dir="auto">~/.config/argvus/config/extensions.json</code> 的 <code dir="auto">ferret.mcp</code> 下；项目不能添加服务器：</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="json"><code><div class="ec-line"><div class="code"><span style="--0:#D6DEEB;--1:#403F53">{</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#7FDBCA;--1:#096E72">"ferret"</span><span style="--0:#D6DEEB;--1:#403F53">: {</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#7FDBCA;--1:#096E72">"mcp"</span><span style="--0:#D6DEEB;--1:#403F53">: {</span></div></div><div class="ec-line"><div class="code"><span class="indent">      </span><span style="--0:#7FDBCA;--1:#096E72">"files"</span><span style="--0:#D6DEEB;--1:#403F53">: { </span><span style="--0:#7FDBCA;--1:#096E72">"command"</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#C789D6;--1:#7C5686">mcp-server-filesystem</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#D6DEEB;--1:#403F53">, </span><span style="--0:#7FDBCA;--1:#096E72">"args"</span><span style="--0:#D6DEEB;--1:#403F53">: [</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#C789D6;--1:#7C5686">/home/me/notes</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#D6DEEB;--1:#403F53">], </span><span style="--0:#7FDBCA;--1:#096E72">"env"</span><span style="--0:#D6DEEB;--1:#403F53">: {}, </span><span style="--0:#7FDBCA;--1:#096E72">"enabled"</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#FF6A83;--1:#A24848">true</span><span style="--0:#D6DEEB;--1:#403F53"> }</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">    </span></span><span style="--0:#D6DEEB;--1:#403F53">}</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">  </span></span><span style="--0:#D6DEEB;--1:#403F53">}</span></div></div><div class="ec-line"><div class="code"><span style="--0:#D6DEEB;--1:#403F53">}</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="复制到剪贴板" data-copied="复制成功！" data-code="{  &quot;ferret&quot;: {    &quot;mcp&quot;: {      &quot;files&quot;: { &quot;command&quot;: &quot;mcp-server-filesystem&quot;, &quot;args&quot;: [&quot;/home/me/notes&quot;], &quot;env&quot;: {}, &quot;enabled&quot;: true }    }  }}"><div></div></button></div></figure></div>
+<p>Ferret 在第一个 Plan 或 Build 轮次启动已启用的服务器，并通过标准输入和输出与它们通信。服务器名称可以包含字母、数字和 <code dir="auto">-</code>。配置更改后服务器会重启；无法启动的服务器会在警告中列出并被跳过。服务器标记为只读的工具无需确认即可运行，在 Plan 中也一样。其他 MCP 工具和 <code dir="auto">argvus__theme_apply</code> 在沙盒之外执行：它们只在 Build 中可用，并且除非权限为完全访问，否则都会请求确认。</p>
+<p>在项目智能体的 <code dir="auto">tools</code> 字段中，以 <code dir="auto">__</code> 结尾的名称（例如 <code dir="auto">mcp__files__</code> 或 <code dir="auto">argvus__</code>）允许所有以它开头的工具。</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="项目钩子">项目钩子</h3><a class="sl-anchor-link" href="#项目钩子"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “项目钩子”</span></a></div>
+<p>在包含 <code dir="auto">AGENTS.md</code> 的项目中，<code dir="auto">.agents/hooks.json</code> 列出在工具调用前后运行的命令：</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="json"><code><div class="ec-line"><div class="code"><span style="--0:#D6DEEB;--1:#403F53">{</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#7FDBCA;--1:#096E72">"post_edit"</span><span style="--0:#D6DEEB;--1:#403F53">: [</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#C789D6;--1:#7C5686">cargo fmt -- {path}</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#D6DEEB;--1:#403F53">],</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#7FDBCA;--1:#096E72">"pre_shell"</span><span style="--0:#D6DEEB;--1:#403F53">: [</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#C789D6;--1:#7C5686">./scripts/check-command {command}</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#D6DEEB;--1:#403F53">]</span></div></div><div class="ec-line"><div class="code"><span style="--0:#D6DEEB;--1:#403F53">}</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="复制到剪贴板" data-copied="复制成功！" data-code="{  &quot;post_edit&quot;: [&quot;cargo fmt -- {path}&quot;],  &quot;pre_shell&quot;: [&quot;./scripts/check-command {command}&quot;]}"><div></div></button></div></figure></div>
+<ul>
+<li><code dir="auto">post_edit</code> 命令在 <code dir="auto">edit</code>、<code dir="auto">write</code> 或 <code dir="auto">delete</code> 更改项目文件后运行；<code dir="auto">{path}</code> 是该文件。模型会读到每个钩子是否通过，以及失败钩子的输出。</li>
+<li><code dir="auto">pre_shell</code> 命令在每次 <code dir="auto">shell</code> 调用之前运行；<code dir="auto">{command}</code> 是该命令。失败的钩子会阻止这次调用，模型会读到它的输出。</li>
+</ul>
+<p>值会为 shell 加上引号。钩子像 <code dir="auto">shell</code> 调用一样运行：在沙盒中，使用相同的权限和批准；其批准显示为 <code dir="auto">hook</code>。无效的文件会被忽略并显示警告。</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="智能体">智能体</h2><a class="sl-anchor-link" href="#智能体"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “智能体”</span></a></div>
+<p>智能体是一组带有自身工具和限制的指令。默认情况下，Plan 中由 <code dir="auto">planner</code> 回答，Build 中由 <code dir="auto">coder</code> 回答，F6 始终用 <code dir="auto">coder</code> 实施计划。Chat 不使用智能体。</p>
+<div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0">
+<table>
+<thead>
+<tr>
+<th>智能体</th>
+<th>模式</th>
+<th>工具</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">planner</code></td>
+<td>Plan</td>
+<td>全部</td>
+<td>分步骤编写实施计划，并列出每一步修改的文件。</td>
+</tr>
+<tr>
+<td><code dir="auto">coder</code></td>
+<td>Build</td>
+<td>全部</td>
+<td>实施更改并用项目的测试进行检查。</td>
+</tr>
+<tr>
+<td><code dir="auto">explorer</code></td>
+<td>Plan</td>
+<td><code dir="auto">read</code>、<code dir="auto">grep</code>、<code dir="auto">glob</code>、<code dir="auto">list</code></td>
+<td>回答代码中某件事在哪里、如何实现，并引用 <code dir="auto">路径:行</code>。</td>
+</tr>
+<tr>
+<td><code dir="auto">reviewer</code></td>
+<td>Build，只读</td>
+<td><code dir="auto">read</code>、<code dir="auto">grep</code>、<code dir="auto">glob</code>、<code dir="auto">list</code>、<code dir="auto">shell</code></td>
+<td>审查未提交的 Git 更改，查找缺陷、安全风险和违反 <code dir="auto">AGENTS.md</code> 之处。</td>
+</tr>
+<tr>
+<td><code dir="auto">packager</code></td>
+<td>Build</td>
+<td>全部</td>
+<td>维护 Arch Linux 打包：<code dir="auto">PKGBUILD</code>、<code dir="auto">.SRCINFO</code>、<code dir="auto">makepkg</code> 和 <code dir="auto">namcap</code>。</td>
+</tr>
+<tr>
+<td><code dir="auto">committer</code></td>
+<td>Build，只读</td>
+<td><code dir="auto">read</code>、<code dir="auto">grep</code>、<code dir="auto">glob</code>、<code dir="auto">list</code>、<code dir="auto">shell</code></td>
+<td>为已暂存的更改编写 Conventional Commit 消息，但不提交。</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>只有 <code dir="auto">planner</code> 会给出供 F6 和 F7 使用的计划。<code dir="auto">reviewer</code> 和 <code dir="auto">committer</code> 在每条不在 <code dir="auto">shell_allow</code> 中的 Git 命令前都会请求确认，例如 <code dir="auto">git diff</code> 和 <code dir="auto">git status</code>。</p>
+<ul>
+<li><code dir="auto">/agent 名称</code> 让该智能体回答之后的 Plan 和 Build 回合，并切换到它的模式。会话会保存该智能体，页脚在模式旁显示它。不带名称的 <code dir="auto">/agent</code> 恢复为 <code dir="auto">planner</code> 和 <code dir="auto">coder</code>。</li>
+<li><code dir="auto">/agents</code> 列出智能体及其来源和说明，标记当前智能体，并显示无法使用的项目文件。</li>
+<li><code dir="auto">#名称 任务</code> 向某个智能体发送一条消息。模型只收到任务，该回合使用智能体的模式，否则使用会话的模式（在 Chat 中为 Plan）。在提示开头输入 <code dir="auto">#</code> 会提示可用的智能体。如果名称不是智能体，消息按原样发送。</li>
+</ul>
+<div class="sl-heading-wrapper level-h3"><h3 id="项目智能体">项目智能体</h3><a class="sl-anchor-link" href="#项目智能体"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “项目智能体”</span></a></div>
+<p>在含有 <code dir="auto">AGENTS.md</code> 的项目中，文件 <code dir="auto">.agents/agents/名称.md</code> 会添加一个智能体，或替换同名的内置智能体。Ferret 只在项目内读取它，不跟随符号链接，最多 32 KiB。</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="markdown"><code><div class="ec-line"><div class="code"><span style="--0:#D6DEEB;--1:#403F53">---</span></div></div><div class="ec-line"><div class="code"><span style="--0:#7FDBCA;--1:#111111">name</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#ECC48D;--1:#3B61B0">docs</span></div></div><div class="ec-line"><div class="code"><span style="--0:#7FDBCA;--1:#111111">description</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#ECC48D;--1:#3B61B0">Updates the documentation of a change</span></div></div><div class="ec-line"><div class="code"><span style="--0:#7FDBCA;--1:#111111">tools</span><span style="--0:#D6DEEB;--1:#403F53">: [</span><span style="--0:#ECC48D;--1:#3B61B0">read</span><span style="--0:#D6DEEB;--1:#403F53">, </span><span style="--0:#ECC48D;--1:#3B61B0">grep</span><span style="--0:#D6DEEB;--1:#403F53">, </span><span style="--0:#ECC48D;--1:#3B61B0">glob</span><span style="--0:#D6DEEB;--1:#403F53">, </span><span style="--0:#ECC48D;--1:#3B61B0">list</span><span style="--0:#D6DEEB;--1:#403F53">, </span><span style="--0:#ECC48D;--1:#3B61B0">edit</span><span style="--0:#D6DEEB;--1:#403F53">, </span><span style="--0:#ECC48D;--1:#3B61B0">write</span><span style="--0:#D6DEEB;--1:#403F53">]</span></div></div><div class="ec-line"><div class="code"><span style="--0:#7FDBCA;--1:#111111">mode</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#ECC48D;--1:#3B61B0">build</span></div></div><div class="ec-line"><div class="code"><span style="--0:#7FDBCA;--1:#111111">permission</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#ECC48D;--1:#3B61B0">ask</span></div></div><div class="ec-line"><div class="code"><span style="--0:#7FDBCA;--1:#111111">model</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#ECC48D;--1:#3B61B0">qwen2.5-coder:7b</span></div></div><div class="ec-line"><div class="code"><span style="--0:#7FDBCA;--1:#111111">max_steps</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#F78C6C;--1:#AA0982">24</span></div></div><div class="ec-line"><div class="code"><span style="--0:#7FDBCA;--1:#111111">temperature</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#F78C6C;--1:#AA0982">0.3</span></div></div><div class="ec-line"><div class="code"><span style="--0:#D6DEEB;--1:#403F53">---</span></div></div><div class="ec-line"><div class="code"><span style="--0:#D6DEEB;--1:#403F53">You update the Markdown pages under docs/.</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="复制到剪贴板" data-copied="复制成功！" data-code="---name: docsdescription: Updates the documentation of a changetools: [read, grep, glob, list, edit, write]mode: buildpermission: askmodel: qwen2.5-coder:7bmax_steps: 24temperature: 0.3---You update the Markdown pages under docs/."><div></div></button></div></figure></div>
+<div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0">
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>取值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">name</code></td>
+<td>必填。不带 <code dir="auto">.md</code> 的文件名：拉丁字母、数字、<code dir="auto">-</code> 和 <code dir="auto">_</code>，最多 64 个字符。</td>
+</tr>
+<tr>
+<td><code dir="auto">description</code></td>
+<td>必填。一行；模型据此选择把任务交给谁。</td>
+</tr>
+<tr>
+<td><code dir="auto">tools</code></td>
+<td>工具名称（包括 <code dir="auto">delegate</code>），可写成 <code dir="auto">[a, b]</code>、以 <code dir="auto">- </code> 开头的多行或逗号分隔。省略时为该模式的全部工具。</td>
+</tr>
+<tr>
+<td><code dir="auto">mode</code></td>
+<td><code dir="auto">plan</code> 或 <code dir="auto">build</code>。</td>
+</tr>
+<tr>
+<td><code dir="auto">permission</code></td>
+<td><code dir="auto">ask</code>、<code dir="auto">auto</code>、<code dir="auto">full</code> 或 <code dir="auto">read_only</code>。</td>
+</tr>
+<tr>
+<td><code dir="auto">model</code></td>
+<td>Ollama 模型名称或 GGUF 文件的绝对路径。省略时使用会话的模型。</td>
+</tr>
+<tr>
+<td><code dir="auto">max_steps</code></td>
+<td>1 到 1024。</td>
+</tr>
+<tr>
+<td><code dir="auto">temperature</code></td>
+<td>0 到 5。</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>frontmatter 之后的文本是智能体的指令，不能为空。其他字段会被忽略。智能体获得的权限永远不会超过会话允许的范围：<code dir="auto">plan</code> 智能体从不修改文件，Plan 回合保持只读，<code dir="auto">permission</code> 只能让 <code dir="auto">/permissions</code> 的级别更严格。当智能体使用其他模型时，Ferret 会显示警告，并为它的回合加载该模型。</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="委派">委派</h3><a class="sl-anchor-link" href="#委派"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “委派”</span></a></div>
+<p>通过 <code dir="auto">delegate</code>，智能体可以把一个自成一体的任务交给另一个智能体。被委派的智能体不带会话开始：它只收到自己的指令和任务。它在调用回合和自身文件的限制内运行，不能再次委派。它的步骤显示在调用下方，除非用 Ctrl+T 展开，否则只显示最后三步；它的审批请求以它的名称开头。调用方会收到它的最终回答（最多 2 KiB）以及通过 <code dir="auto">edit</code>、<code dir="auto">write</code> 和 <code dir="auto">delete</code> 更改的文件；命令更改的文件不会列出。</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="键盘">键盘</h2><a class="sl-anchor-link" href="#键盘"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “键盘”</span></a></div>
+<div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0">
+<table>
+<thead>
+<tr>
+<th>按键</th>
+<th>操作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Enter</td>
+<td>发送</td>
+</tr>
+<tr>
+<td>Shift+Enter、Alt+Enter、Ctrl+J</td>
+<td>换行</td>
+</tr>
+<tr>
+<td>↑ / ↓</td>
+<td>你发送过的提示词（所有会话）；在最新一条之后按 ↓ 恢复草稿</td>
+</tr>
+<tr>
+<td>Home / Ctrl+A、End / Ctrl+E</td>
+<td>行首 / 行尾</td>
+</tr>
+<tr>
+<td>Shift+Tab</td>
+<td>Chat / Plan / Build</td>
+</tr>
+<tr>
+<td>Alt+M</td>
+<td>模型选择器</td>
+</tr>
+<tr>
+<td>Alt+S</td>
+<td>推理设置</td>
+</tr>
+<tr>
+<td>←</td>
+<td>会话中心：Tab 按状态筛选，g 按项目分组。打开、新建或删除需等待当前回复结束</td>
+</tr>
+<tr>
+<td>F2</td>
+<td>警告：k 保留 · Esc 移除 · Ctrl+O 复制</td>
+</tr>
+<tr>
+<td>F3</td>
+<td>查找文本</td>
+</tr>
+<tr>
+<td>Ctrl+T</td>
+<td>展开命令、工具的输出和思考内容</td>
+</tr>
+<tr>
+<td>PgUp / PgDn</td>
+<td>滚动对话</td>
+</tr>
+<tr>
+<td>鼠标滚轮</td>
+<td>滚动对话</td>
+</tr>
+<tr>
+<td>鼠标拖动</td>
+<td>选择文本；松开按键后复制</td>
+</tr>
+<tr>
+<td>Ctrl+O</td>
+<td>以 Markdown 复制最后一条回答</td>
+</tr>
+<tr>
+<td>y / n / a / s</td>
+<td>批准工具时：允许、拒绝并可附理由、始终允许此工具、停止本轮</td>
+</tr>
+<tr>
+<td>F6 / F7</td>
+<td>批准或拒绝计划或文件操作</td>
+</tr>
+<tr>
+<td>Esc</td>
+<td>中断回答或命令</td>
+</tr>
+<tr>
+<td>Ctrl+C / Ctrl+C Ctrl+C</td>
+<td>清空输入 / 退出</td>
+</tr>
+<tr>
+<td>Ctrl+D × 2</td>
+<td>删除会话</td>
+</tr>
+<tr>
+<td>?</td>
+<td>键盘快捷键</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>选择文本时，将指针停在顶部或底部边缘，即可滚动对话并扩大选区。</p>
+<p>在列表和其他视图中，滚轮的作用与 ↑ 和 ↓ 键相同。由于 Ferret 会占用鼠标，在 Kitty 中拖动时按住 Shift 可改用终端自身的文本选择。</p>
+<p>输入框自动换行，最多显示六行。输入 <code dir="auto">/</code> 筛选命令，按 Tab 补全。对话显示排版后的 Markdown 并带有语法高亮；代码围栏和标题标记保持可见。Ctrl+O 复制原始 Markdown，包括代码围栏和语言标记。</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="命令">命令</h2><a class="sl-anchor-link" href="#命令"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “命令”</span></a></div>
+<div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0">
+<table>
+<thead>
+<tr>
+<th>命令</th>
+<th>操作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">/chat</code>、<code dir="auto">/plan</code>、<code dir="auto">/build</code></td>
+<td>选择模式。</td>
+</tr>
+<tr>
+<td><code dir="auto">/agent [名称]</code>、<code dir="auto">/agents</code></td>
+<td>按“智能体”一节所述选择或列出智能体。</td>
+</tr>
+<tr>
+<td><code dir="auto">/new</code>、<code dir="auto">/clear</code></td>
+<td>以 Chat 模式开始新会话。</td>
+</tr>
+<tr>
+<td><code dir="auto">/sessions</code>、<code dir="auto">/resume</code></td>
+<td>打开会话中心：Tab/Shift+Tab 筛选 · g 分组 · ↑/↓ · Enter · Esc · n 新建 · Ctrl+D ×2 删除。</td>
+</tr>
+<tr>
+<td><code dir="auto">/rename 标题</code></td>
+<td>重命名会话。</td>
+</tr>
+<tr>
+<td><code dir="auto">/delete confirm</code></td>
+<td>删除会话。</td>
+</tr>
+<tr>
+<td><code dir="auto">/export 文件</code></td>
+<td>将会话以 Markdown 保存到工作目录。文件不能已存在。</td>
+</tr>
+<tr>
+<td><code dir="auto">/retry</code>、<code dir="auto">/regen</code></td>
+<td>重新生成上一条回答。</td>
+</tr>
+<tr>
+<td><code dir="auto">/edit 文本</code></td>
+<td>替换你的上一条消息并重新生成。</td>
+</tr>
+<tr>
+<td><code dir="auto">/system 文本</code></td>
+<td>设置会话的系统消息。</td>
+</tr>
+<tr>
+<td><code dir="auto">/compact</code></td>
+<td>用当前模型总结较早的轮次，详见“速度与上下文”。</td>
+</tr>
+<tr>
+<td><code dir="auto">/undo</code></td>
+<td>恢复上一个 Build 轮次更改的文件并移除该轮次，详见“Checkpoints”。</td>
+</tr>
+<tr>
+<td><code dir="auto">/bench</code></td>
+<td>测量当前模型的速度，详见“Benchmark”。</td>
+</tr>
+<tr>
+<td><code dir="auto">/model</code>, <code dir="auto">/gguf</code></td>
+<td>打开模型选择器和推理强度面板；<code dir="auto">/gguf</code> 只列出 GGUF 文件。</td>
+</tr>
+<tr>
+<td><code dir="auto">/default 模型</code></td>
+<td>保存默认模型。</td>
+</tr>
+<tr>
+<td><code dir="auto">/import 路径</code></td>
+<td>按绝对路径把 GGUF 文件加入选择器。</td>
+</tr>
+<tr>
+<td><code dir="auto">/forget 路径</code></td>
+<td>从选择器中移除导入的 GGUF。文件保留。</td>
+</tr>
+<tr>
+<td><code dir="auto">/inspect 路径</code></td>
+<td>显示 GGUF 文件的元数据。</td>
+</tr>
+<tr>
+<td><code dir="auto">/storage 目录</code></td>
+<td>更改模型目录（绝对路径）。</td>
+</tr>
+<tr>
+<td><code dir="auto">/devices</code></td>
+<td>显示运行时版本、llama.cpp 设备和内存。</td>
+</tr>
+<tr>
+<td><code dir="auto">/set</code>、<code dir="auto">/settings</code></td>
+<td>推理设置，见下文。</td>
+</tr>
+<tr>
+<td><code dir="auto">/permissions</code></td>
+<td>选择 Build 的权限级别。</td>
+</tr>
+<tr>
+<td><code dir="auto">/cd [目录]</code></td>
+<td>显示或更改工作目录。</td>
+</tr>
+<tr>
+<td><code dir="auto">/workspace 目录</code></td>
+<td>在新会话中打开项目目录。</td>
+</tr>
+<tr>
+<td><code dir="auto">/read 路径</code></td>
+<td>显示项目文件，最多 32 KiB。</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>其他输入：</p>
+<ul>
+<li><code dir="auto">!命令</code> 在工作目录中执行 shell 命令，例如 <code dir="auto">!pwd</code>。输出（最多 32 KiB）折叠显示在命令下方，保存在会话中，并随下一条消息发送。按 Esc 中断。Plan 模式下不可用。</li>
+<li><code dir="auto">@path/to/file</code> 把项目文件附加到消息中。</li>
+<li><code dir="auto">#explorer 任务</code> 把消息发送给某个智能体。</li>
+<li><code dir="auto">$example</code> 使用技能 <code dir="auto">.agents/skills/example/SKILL.md</code>。建议来自 <code dir="auto">AGENTS.md</code> 和项目的技能目录。</li>
+</ul>
+<p>每次启动都会打开新会话。恢复其他目录的会话时，Enter 切换到该会话的目录，Esc 取消。</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="checkpoints">Checkpoints</h3><a class="sl-anchor-link" href="#checkpoints"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Checkpoints”</span></a></div>
+<p>每个 Build 轮次之前，Ferret 会记录项目文件，轮次结束后再记录一次。<code dir="auto">/undo</code> 会恢复仍有检查点的最近一个轮次所更改的文件，并从会话中移除该轮次及其后的消息。再次执行 <code dir="auto">/undo</code> 会再退回一个轮次。轮次之后被更改的文件（例如在你的编辑器中）会被保留并列出。Ferret 为每个会话保留最近 20 个检查点。</p>
+<p>在 Git 仓库中，检查点是 <code dir="auto">refs/ferret/</code> 下用单独索引创建的提交：你的索引、分支和 stash 都不会改变。在其他目录中，Ferret 最多复制 2000 个文件、64 MiB 到 <code dir="auto">$XDG_STATE_HOME/argvus/ferret/checkpoints/</code>，并跳过 <code dir="auto">.git</code>、<code dir="auto">target</code> 和 <code dir="auto">node_modules</code>。命令在项目之外更改的文件不会被恢复。</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="benchmark">Benchmark</h3><a class="sl-anchor-link" href="#benchmark"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Benchmark”</span></a></div>
+<p><code dir="auto">/bench</code> 向当前模型发送相同的提示，以温度 0 和种子 1 生成 128 个 token，并显示提示处理速度和生成速度。每次运行都会连同模型的启动设置一起保存，结果会显示同一模型最近五次运行及速度变化，便于比较 <code dir="auto">/set</code> 的取值。</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="无界面模式">无界面模式</h2><a class="sl-anchor-link" href="#无界面模式"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “无界面模式”</span></a></div>
+<p><code dir="auto">-p 任务</code> 在没有界面的情况下运行一个轮次，适用于脚本和 Makefile：</p>
+<div class="expressive-code"><figure class="frame is-terminal not-content"><figcaption class="header"><span class="title"></span><span class="sr-only">终端窗口</span></figcaption><pre data-language="bash"><code><div class="ec-line"><div class="code"><span style="--0:#82AAFF;--1:#3B61B0">argvus</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">ferret</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">-p</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#ECC48D;--1:#984E4D">审查未提交的更改</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">--agent</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">reviewer</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">--permission</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">read-only</span></div></div><div class="ec-line"><div class="code"><span style="--0:#82AAFF;--1:#3B61B0">git</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">diff</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#7FDBCA;--1:#096E72">|</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">argvus</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">ferret</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">-p</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">-</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">--mode</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">plan</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="复制到剪贴板" data-copied="复制成功！" data-code="argvus ferret -p &quot;审查未提交的更改&quot; --agent reviewer --permission read-onlygit diff | argvus ferret -p - --mode plan"><div></div></button></div></figure></div>
+<div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0">
+<table>
+<thead>
+<tr>
+<th>选项</th>
+<th>取值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">-p</code>、<code dir="auto">--prompt</code></td>
+<td>任务。<code dir="auto">-</code> 表示从标准输入读取。</td>
+</tr>
+<tr>
+<td><code dir="auto">--agent</code></td>
+<td>智能体名称。</td>
+</tr>
+<tr>
+<td><code dir="auto">--mode</code></td>
+<td><code dir="auto">chat</code>、<code dir="auto">plan</code> 或 <code dir="auto">build</code>。默认：<code dir="auto">build</code>。</td>
+</tr>
+<tr>
+<td><code dir="auto">--permission</code></td>
+<td><code dir="auto">ask</code>、<code dir="auto">auto</code>、<code dir="auto">full</code> 或 <code dir="auto">read-only</code>。默认：<code dir="auto">ask</code>。</td>
+</tr>
+<tr>
+<td><code dir="auto">--model</code></td>
+<td>Ollama 模型或 GGUF 绝对路径。默认：已保存的默认模型。</td>
+</tr>
+<tr>
+<td><code dir="auto">--workspace</code></td>
+<td>项目目录。默认：当前目录。</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>回答写到标准输出；工具调用、委派智能体的步骤和警告写到标准错误。没有人能批准调用，因此需要确认的调用会被拒绝，模型会得知原因；请用 <code dir="auto">--permission</code> 选择任务所需的权限。会话不会被保存。轮次以回答结束时退出状态为 0，停止或失败时为 1，选项无效或缺少模型时为 2。</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="推理设置">推理设置</h2><a class="sl-anchor-link" href="#推理设置"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “推理设置”</span></a></div>
+<p>未设置的值与 <code dir="auto">llama-cli</code> 和 <code dir="auto">ollama run</code> 一样，使用模型和运行时的默认值，并且不会发送。Ferret 只设置上下文：除非你另行选择，否则聊天为 4096 个 token，Plan 和 Build 为 8192 个 token。</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="set-命令">/set 命令</h3><a class="sl-anchor-link" href="#set-命令"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “/set 命令”</span></a></div>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="text"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">/set --temp=0.7 -c=4096            使用 llama.cpp 参数设置值</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">/set temperature=0.7 context=4096  或使用设置名称</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">/set reset --temp                  清除一个值</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">/set reset all                     清除所有全局值</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">/set                               打开设置界面</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="复制到剪贴板" data-copied="复制成功！" data-code="/set --temp=0.7 -c=4096            使用 llama.cpp 参数设置值/set temperature=0.7 context=4096  或使用设置名称/set reset --temp                  清除一个值/set reset all                     清除所有全局值/set                               打开设置界面"><div></div></button></div></figure></div>
+<p>每个值都需要 <code dir="auto">=</code>，一行可以设置多个值。<code dir="auto">/set</code> 修改全局值，然后显示等效命令。使用 Ollama 模型时，<code dir="auto">-c</code>、<code dir="auto">-t</code>、<code dir="auto">-ngl</code> 和 <code dir="auto">-b</code> 分别设置 <code dir="auto">num_ctx</code>、<code dir="auto">num_thread</code>、<code dir="auto">num_gpu</code> 和 <code dir="auto">num_batch</code>。<code dir="auto">extra_args</code> 接收这一行的其余部分，例如 <code dir="auto">/set extra_args=--no-warmup --mlock</code>。</p>
+<p>按位置填写的 <code dir="auto">/set Vulkan0 3 4 2048 0.7 512 0.95 40 1.1 -</code> 仍可使用，但已弃用。</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="设置界面">设置界面</h3><a class="sl-anchor-link" href="#设置界面"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “设置界面”</span></a></div>
+<p>按 <code dir="auto">Alt+S</code>、输入 <code dir="auto">/settings</code> 或不带参数的 <code dir="auto">/set</code> 可打开设置界面。每一行显示值、对应参数及其来源：模型默认值、Ferret 默认值、全局或此模型。当前运行时不使用的行会变暗。界面底部显示等效命令。</p>
+<div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0">
+<table>
+<thead>
+<tr>
+<th>按键</th>
+<th>操作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>↑ / ↓、PgUp / PgDn、Home / End</td>
+<td>移动</td>
+</tr>
+<tr>
+<td>Enter</td>
+<td>编辑值；Enter 应用，Esc 取消，空值表示清除</td>
+</tr>
+<tr>
+<td>← / →</td>
+<td>在允许的值或检测到的设备中选择</td>
+</tr>
+<tr>
+<td>Del、Backspace</td>
+<td>清除值</td>
+</tr>
+<tr>
+<td>Tab</td>
+<td>在全局值和当前模型的值之间切换</td>
+</tr>
+<tr>
+<td>Ctrl+S</td>
+<td>保存</td>
+</tr>
+<tr>
+<td>Ctrl+O</td>
+<td>复制等效的 <code dir="auto">llama-server</code> 命令或 Ollama 选项</td>
+</tr>
+<tr>
+<td>Esc</td>
+<td>关闭；有未保存的更改时，Enter 放弃更改，其他任意键继续编辑</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>模型的值只对该模型覆盖全局值。GGUF 模型按路径识别，Ollama 模型按名称识别。</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="启动设置llamacpp">启动设置（llama.cpp）</h3><a class="sl-anchor-link" href="#启动设置llamacpp"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “启动设置（llama.cpp）”</span></a></div>
+<p>这些是 <code dir="auto">llama-server</code> 的选项。修改后，<code dir="auto">llama-server</code> 会在下一条消息时重启。</p>
+<div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0">
+<table>
+<thead>
+<tr>
+<th>设置</th>
+<th>参数</th>
+<th>取值</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">device</code></td>
+<td><code dir="auto">--device</code>、<code dir="auto">-dev</code></td>
+<td><code dir="auto">none</code> 或用逗号分隔的名称，例如 <code dir="auto">Vulkan0</code></td>
+<td>用于推理的设备。<code dir="auto">none</code> 只使用 CPU。</td>
+</tr>
+<tr>
+<td><code dir="auto">gpu_layers</code></td>
+<td><code dir="auto">-ngl</code>、<code dir="auto">--gpu-layers</code>、<code dir="auto">--n-gpu-layers</code></td>
+<td>数字、<code dir="auto">auto</code>、<code dir="auto">all</code></td>
+<td>放到 GPU 上的模型层。</td>
+</tr>
+<tr>
+<td><code dir="auto">threads</code></td>
+<td><code dir="auto">-t</code>、<code dir="auto">--threads</code></td>
+<td>1 及以上</td>
+<td>生成时使用的 CPU 线程。</td>
+</tr>
+<tr>
+<td><code dir="auto">threads_batch</code></td>
+<td><code dir="auto">-tb</code>、<code dir="auto">--threads-batch</code></td>
+<td>1 及以上</td>
+<td>读取提示词时使用的 CPU 线程。</td>
+</tr>
+<tr>
+<td><code dir="auto">context</code></td>
+<td><code dir="auto">-c</code>、<code dir="auto">--ctx-size</code></td>
+<td>256 至 4194304</td>
+<td>以 token 计的上下文大小。默认：聊天 4096，Plan 和 Build 8192。</td>
+</tr>
+<tr>
+<td><code dir="auto">batch</code></td>
+<td><code dir="auto">-b</code>、<code dir="auto">--batch-size</code></td>
+<td>1 及以上</td>
+<td>读取提示词时的逻辑批大小。</td>
+</tr>
+<tr>
+<td><code dir="auto">ubatch</code></td>
+<td><code dir="auto">-ub</code>、<code dir="auto">--ubatch-size</code></td>
+<td>1 及以上</td>
+<td>物理批大小。</td>
+</tr>
+<tr>
+<td><code dir="auto">flash_attn</code></td>
+<td><code dir="auto">-fa</code>、<code dir="auto">--flash-attn</code></td>
+<td><code dir="auto">on</code>、<code dir="auto">off</code>、<code dir="auto">auto</code></td>
+<td>Flash attention。</td>
+</tr>
+<tr>
+<td><code dir="auto">cache_type_k</code></td>
+<td><code dir="auto">-ctk</code>、<code dir="auto">--cache-type-k</code></td>
+<td><code dir="auto">f32</code>、<code dir="auto">f16</code>、<code dir="auto">bf16</code>、<code dir="auto">f8_e4m3</code>、<code dir="auto">q8_0</code>、<code dir="auto">q4_0</code>、<code dir="auto">q4_1</code>、<code dir="auto">iq4_nl</code>、<code dir="auto">q5_0</code>、<code dir="auto">q5_1</code></td>
+<td>K 缓存的数据类型。量化类型占用更少内存。</td>
+</tr>
+<tr>
+<td><code dir="auto">cache_type_v</code></td>
+<td><code dir="auto">-ctv</code>、<code dir="auto">--cache-type-v</code></td>
+<td>与 <code dir="auto">cache_type_k</code> 相同</td>
+<td>V 缓存的数据类型。</td>
+</tr>
+<tr>
+<td><code dir="auto">load_mode</code></td>
+<td><code dir="auto">-lm</code>、<code dir="auto">--load-mode</code></td>
+<td><code dir="auto">auto</code>、<code dir="auto">none</code>、<code dir="auto">mmap</code>、<code dir="auto">mlock</code>、<code dir="auto">mmap+mlock</code>、<code dir="auto">dio</code></td>
+<td>模型文件载入内存的方式。</td>
+</tr>
+<tr>
+<td><code dir="auto">extra_args</code></td>
+<td>—</td>
+<td><code dir="auto">llama-server</code> 参数</td>
+<td><code dir="auto">llama-server</code> 的其他选项。</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sl-heading-wrapper level-h3"><h3 id="采样设置llamacpp-和-ollama">采样设置（llama.cpp 和 Ollama）</h3><a class="sl-anchor-link" href="#采样设置llamacpp-和-ollama"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “采样设置（llama.cpp 和 Ollama）”</span></a></div>
+<p>这些值随每个请求发送，从下一条消息起生效，无需重启。</p>
+<div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0">
+<table>
+<thead>
+<tr>
+<th>设置</th>
+<th>参数</th>
+<th>取值</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">temperature</code></td>
+<td><code dir="auto">--temp</code>、<code dir="auto">--temperature</code></td>
+<td>0 至 5</td>
+<td>回答的随机程度。值越小越可预测。</td>
+</tr>
+<tr>
+<td><code dir="auto">top_k</code></td>
+<td><code dir="auto">--top-k</code></td>
+<td>0 至 100000</td>
+<td>只在概率最高的 k 个 token 中选择。0 表示关闭。</td>
+</tr>
+<tr>
+<td><code dir="auto">top_p</code></td>
+<td><code dir="auto">--top-p</code></td>
+<td>0 至 1</td>
+<td>在累计概率达到该值之前的高概率 token 中选择。</td>
+</tr>
+<tr>
+<td><code dir="auto">min_p</code></td>
+<td><code dir="auto">--min-p</code></td>
+<td>0 至 1</td>
+<td>丢弃概率低于最高概率 token 这一比例的 token。</td>
+</tr>
+<tr>
+<td><code dir="auto">typical_p</code></td>
+<td><code dir="auto">--typical</code>、<code dir="auto">--typical-p</code></td>
+<td>0 至 1</td>
+<td>局部典型采样。1 表示关闭。</td>
+</tr>
+<tr>
+<td><code dir="auto">repeat_penalty</code></td>
+<td><code dir="auto">--repeat-penalty</code></td>
+<td>0 至 5</td>
+<td>对重复 token 的惩罚。1 表示关闭。</td>
+</tr>
+<tr>
+<td><code dir="auto">repeat_last_n</code></td>
+<td><code dir="auto">--repeat-last-n</code></td>
+<td>-1 及以上</td>
+<td>检查重复的最近 token 数。-1 表示整个上下文。</td>
+</tr>
+<tr>
+<td><code dir="auto">presence_penalty</code></td>
+<td><code dir="auto">--presence-penalty</code></td>
+<td>-2 至 2</td>
+<td>对已经出现过的 token 的惩罚。</td>
+</tr>
+<tr>
+<td><code dir="auto">frequency_penalty</code></td>
+<td><code dir="auto">--frequency-penalty</code></td>
+<td>-2 至 2</td>
+<td>随 token 出现次数增加的惩罚。</td>
+</tr>
+<tr>
+<td><code dir="auto">seed</code></td>
+<td><code dir="auto">-s</code>、<code dir="auto">--seed</code></td>
+<td>0 至 4294967295</td>
+<td>随机种子。相同的种子和相同的值会得到相同的回答。</td>
+</tr>
+<tr>
+<td><code dir="auto">max_tokens</code></td>
+<td><code dir="auto">-n</code>、<code dir="auto">--n-predict</code>、<code dir="auto">--predict</code></td>
+<td>1 及以上，且小于上下文</td>
+<td>回答的最大长度。发送给 Ollama 时为 <code dir="auto">num_predict</code>。</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sl-heading-wrapper level-h3"><h3 id="ollama-设置">Ollama 设置</h3><a class="sl-anchor-link" href="#ollama-设置"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Ollama 设置”</span></a></div>
+<div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0">
+<table>
+<thead>
+<tr>
+<th>设置</th>
+<th>参数</th>
+<th>取值</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">num_ctx</code></td>
+<td>Ollama 模型下的 <code dir="auto">-c</code></td>
+<td>256 至 4194304</td>
+<td>上下文大小。默认：聊天 4096，Plan 和 Build 8192。</td>
+</tr>
+<tr>
+<td><code dir="auto">num_gpu</code></td>
+<td>Ollama 模型下的 <code dir="auto">-ngl</code></td>
+<td>-1 及以上</td>
+<td>放到 GPU 上的层数。</td>
+</tr>
+<tr>
+<td><code dir="auto">num_thread</code></td>
+<td>Ollama 模型下的 <code dir="auto">-t</code></td>
+<td>1 及以上</td>
+<td>CPU 线程。</td>
+</tr>
+<tr>
+<td><code dir="auto">num_batch</code></td>
+<td>Ollama 模型下的 <code dir="auto">-b</code></td>
+<td>1 及以上</td>
+<td>读取提示词时的批大小。</td>
+</tr>
+<tr>
+<td><code dir="auto">keep_alive</code></td>
+<td>—</td>
+<td>时长，例如 <code dir="auto">5m</code>、<code dir="auto">1h</code>、<code dir="auto">0</code> 或 <code dir="auto">-1</code></td>
+<td>Ollama 保持模型加载的时间。<code dir="auto">-1</code> 表示一直保持。</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sl-heading-wrapper level-h3"><h3 id="代理设置plan-与-build">代理设置（Plan 与 Build）</h3><a class="sl-anchor-link" href="#代理设置plan-与-build"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “代理设置（Plan 与 Build）”</span></a></div>
+<div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0">
+<table>
+<thead>
+<tr>
+<th>设置</th>
+<th>标志</th>
+<th>取值</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">max_steps</code></td>
+<td>—</td>
+<td>1 到 1024</td>
+<td>一次 Plan 或 Build 轮次中模型可执行的步数。默认：16。</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>当模型第三次以相同参数请求同一个工具调用时，本轮也会停止。</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="shell-设置build">Shell 设置（Build）</h3><a class="sl-anchor-link" href="#shell-设置build"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Shell 设置（Build）”</span></a></div>
+<p>这些值是全局的：模型无法覆盖它们。</p>
+<div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0">
+<table>
+<thead>
+<tr>
+<th>设置</th>
+<th>标志</th>
+<th>取值</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">shell_allow</code></td>
+<td>—</td>
+<td>以逗号分隔的命令，例如 <code dir="auto">cargo check, cargo test, git status, git diff</code></td>
+<td>无需确认即可在沙盒中运行的命令：在“自动”中即使联网也可运行，在“只读”中即使命令通常需要确认也可运行。命令的开头几个词与某个条目相同，且不包含 <code dir="auto">;</code>、<code dir="auto">&amp;</code>、<code dir="auto">|</code>、<code dir="auto">&gt;</code>、<code dir="auto">&lt;</code>、反引号或 <code dir="auto">$(</code> 时即为匹配。默认为空。</td>
+</tr>
+<tr>
+<td><code dir="auto">ro_binds</code></td>
+<td>—</td>
+<td>以逗号分隔的目录，例如 <code dir="auto">~/.cargo/bin, ~/.rustup</code></td>
+<td>以只读方式挂载到沙盒中相同路径的目录。<code dir="auto">~/</code> 表示你的主目录。其中的 <code dir="auto">bin</code> 目录排在 <code dir="auto">PATH</code> 最前面。</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>在 <code dir="auto">/set</code> 中，列表会接收其后的词，直到下一个设置为止，例如 <code dir="auto">/set shell_allow=cargo check, cargo test</code>。</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="由-ferret-管理的参数">由 Ferret 管理的参数</h3><a class="sl-anchor-link" href="#由-ferret-管理的参数"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “由 Ferret 管理的参数”</span></a></div>
+<p>Ferret 启动 <code dir="auto">llama-server</code> 时总是带上模型、<code dir="auto">--host 127.0.0.1</code>、一个空闲端口、随机 API 密钥、<code dir="auto">--offline</code>、<code dir="auto">--no-webui</code>、<code dir="auto">--jinja</code>、<code dir="auto">--parallel 1</code> 和 <code dir="auto">--no-context-shift</code>。<code dir="auto">extra_args</code> 会拒绝向网络开放服务器、启用其 Web 界面、工具或代理、或加载其他模型的选项，例如 <code dir="auto">--host</code>、<code dir="auto">--port</code>、<code dir="auto">--api-key</code>、<code dir="auto">-m</code> 和 <code dir="auto">-hf</code>。有专门设置的选项（例如 <code dir="auto">-c</code>）会被拒绝，并提示对应的设置名称。</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="推理">推理</h3><a class="sl-anchor-link" href="#推理"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “推理”</span></a></div>
+<div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0">
+<table>
+<thead>
+<tr>
+<th>设置</th>
+<th>参数</th>
+<th>取值</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">effort</code></td>
+<td>—</td>
+<td><code dir="auto">off</code>, <code dir="auto">on</code>, <code dir="auto">low</code>, <code dir="auto">medium</code>, <code dir="auto">high</code></td>
+<td>Ollama 与 llama.cpp 的推理强度。可在设置的推理分组中设置，或使用 <code dir="auto">/set effort=high</code>；<code dir="auto">reasoning</code> 和 <code dir="auto">think</code> 为别名。</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><code dir="auto">qwen3</code> 等模型会先推理再作答，并先流式输出推理内容。Ferret 会在一个淡色区块中实时显示，标题为“思考中…”，并展示最后六行。回答开始后，该区块会折叠为一行“思考 · N 行 · Ctrl+T”，按 Ctrl+T 可展开。Ferret 不保存推理内容，也不会把它发回模型。Plan 与 Build 会在每个步骤显示推理；委派智能体的推理保持隐藏。若想让 Ollama 模型回答更快，可用 <code dir="auto">/set effort=off</code> 或在设置（Alt+S）中关闭推理。无界面模式下，模型开始推理时，Ferret 会在标准错误中写入“思考中…“提示；推理内容本身不会打印。</p>
+<p>选择支持推理强度的模型后，会打开面板「选择 &lt;model&gt; 的推理强度」。Enter 将该强度保存为此模型在所有会话中的默认值，并清除仅针对当前会话的选择；<code dir="auto">s</code> 仅在当前会话中使用该强度，它随会话保存，恢复会话时保留；Esc 返回模型列表。「(默认)」标记模型自身的默认值，「(当前)」标记正在使用的强度。不支持推理控制的模型会直接选中。强度取决于模型：gpt-oss 接受低、中（默认）、高；qwen3 等推理模型接受关闭和开启（默认开启）；其他模型不发送任何设置。模型不接受的强度会被调整：开启变为模型默认强度；gpt-oss 上的关闭变为低（gpt-oss 无法停止推理）；关闭/开启模型上的任何强度变为开启。生效顺序：当前会话的选择、模型设置、全局设置。</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="速度与上下文">速度与上下文</h3><a class="sl-anchor-link" href="#速度与上下文"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “速度与上下文”</span></a></div>
+<p>每次回答后，状态行会像 <code dir="auto">llama-cli</code> 一样显示 <code dir="auto">[ Prompt: … t/s | Generation: … t/s ]</code>，并显示已用的上下文。当会话超出上下文时，Ferret 会把最早的轮次排除在请求之外并显示警告。这些轮次仍保存在会话中。Ferret 会为回答预留 <code dir="auto">max_tokens</code>，或上下文的四分之一。</p>
+<p>在 Plan 和 Build 中，Ferret 会先把最早的工具结果替换为一条简短说明，告诉模型如何重新读取，并完整保留最新的结果；之后才会排除轮次。未设置上下文时，Plan 和 Build 使用 8192 个 token。你设置的小于 8192 的值会在 Plan 和 Build 中显示警告：按 Alt+S 打开设置即可调大。</p>
+<p><code dir="auto">/compact</code> 请当前模型总结除最后两个轮次之外的所有轮次。之后的请求会用总结代替这些轮次，再次执行 <code dir="auto">/compact</code> 会扩展总结。保存的会话保留全部消息；编辑或重新生成已被总结的消息会删除总结。</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="权限">权限</h2><a class="sl-anchor-link" href="#权限"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “权限”</span></a></div>
+<p><code dir="auto">/permissions</code> 决定 Build 可以做什么：</p>
+<ul>
+<li><strong>询问</strong>：确认网络访问和项目外访问。命令在没有网络的 Bubblewrap 沙盒中运行。</li>
+<li><strong>自动</strong>：与“询问”相同，另外会联网且无需确认地运行 <code dir="auto">shell_allow</code> 中的命令。</li>
+<li><strong>完全访问</strong>：无需确认，直接以你的账户运行 Build 工具，但工作目录之外的文件除外。</li>
+<li><strong>只读</strong>：确认文件更改和命令。命令看到的项目是只读的；<code dir="auto">shell_allow</code> 中的命令无需确认即可运行。</li>
+</ul>
+<p>删除文件、覆盖已更改的文件以及工作目录之外的任何文件总是需要确认。批准时，y 或 F6 允许；n 拒绝并可输入一条供模型阅读的理由（Enter 发送，F7 不附理由地拒绝）；a 在你开始或打开另一个会话、或更改工作目录之前，按相同理由始终允许同一工具；s 停止本轮。在沙盒中，主目录除 <code dir="auto">ro_binds</code> 中的目录外为空，Cargo 使用临时的 <code dir="auto">CARGO_HOME</code>，<code dir="auto">/etc/ssl</code> 和 <code dir="auto">/etc/ld.so.cache</code> 可用。批准编辑或文件替换时，改动以 diff 形式显示，最多 40 行。会话中编辑文件时只显示操作和文件路径；Ctrl+T 显示工具结果。更改工作目录会把权限恢复为“询问”。</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="文件与配置">文件与配置</h2><a class="sl-anchor-link" href="#文件与配置"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “文件与配置”</span></a></div>
+<ul>
+<li>会话、提示词历史（最近 1000 条）和 <code dir="auto">/bench</code> 结果（SQLite）：<code dir="auto">$XDG_DATA_HOME/argvus/ferret/history.sqlite3</code>（<code dir="auto">~/.local/share/argvus/ferret/history.sqlite3</code>）。</li>
+<li>Git 之外的检查点：<code dir="auto">$XDG_STATE_HOME/argvus/ferret/checkpoints/</code>（<code dir="auto">~/.local/state/argvus/ferret/checkpoints/</code>）。</li>
+<li>项目钩子：包含 <code dir="auto">AGENTS.md</code> 的项目中的 <code dir="auto">.agents/hooks.json</code>。</li>
+<li>托管模型：<code dir="auto">$XDG_DATA_HOME/argvus/ferret/models/</code>。</li>
+<li><span class="argvus-wordmark" translate="no">ARGVUS</span> 配置：<code dir="auto">~/.config/argvus/config/extensions.json</code> 中的 <code dir="auto">ferret</code>：
+<ul>
+<li><code dir="auto">default_model</code>：启动时选择的模型；</li>
+<li><code dir="auto">model_directory</code>：模型目录；</li>
+<li><code dir="auto">inference</code>：全局推理设置；</li>
+<li><code dir="auto">models</code>：每个模型的值；</li>
+<li><code dir="auto">shell</code>：Shell 设置 <code dir="auto">allow</code> 和 <code dir="auto">ro_binds</code>；</li>
+<li><code dir="auto">mcp</code>：MCP 服务器，每个都有 <code dir="auto">command</code>、<code dir="auto">args</code>、<code dir="auto">env</code> 和 <code dir="auto">enabled</code>。</li>
+</ul>
+</li>
+</ul>
+<p>旧版本保存的设置会在下次启动时转换。与旧默认值相同的值会被移除，从而使用模型的默认值。<code dir="auto">$XDG_DATA_HOME/argvus/prompt</code> 中的数据会移动到 <code dir="auto">$XDG_DATA_HOME/argvus/ferret</code>。</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="故障排除">故障排除</h2><a class="sl-anchor-link" href="#故障排除"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “故障排除”</span></a></div>
+<ul>
+<li><strong>Ferret 提示需要 <code dir="auto">argvus-ai</code></strong>：使用 <code dir="auto">sudo pacman -S argvus-ai</code> 安装。</li>
+<li><strong><code dir="auto">llama-server --list-devices</code> 中没有 GPU</strong>：安装 <code dir="auto">ggml-vulkan</code> 和你的 GPU 的 Vulkan 驱动，然后用 <code dir="auto">vulkaninfo --summary</code> 检查。</li>
+<li><strong><code dir="auto">llama-server</code> 无法启动或内存不足</strong>：减小 <code dir="auto">-ngl</code> 或上下文（<code dir="auto">-c</code>），或使用 <code dir="auto">-ctk=q8_0 -ctv=q8_0</code>。<code dir="auto">--device=none</code> 在 CPU 上运行。</li>
+<li><strong>选择器中没有某个 Ollama 模型</strong>：用 <code dir="auto">ollama pull</code> 下载，并用 <code dir="auto">ollama --version</code> 确认 Ollama 为 0.40 或更高版本。</li>
+<li><strong>Ferret 提示最后一条消息超出上下文</strong>：用 <code dir="auto">-c</code> 增大上下文，或缩短消息。</li>
+<li><strong>“invalid configuration: … is invalid”</strong> 启动 <span class="argvus-wordmark" translate="no">ARGVUS</span> Ferret 时：Ferret 是独立软件包，内含一份自己的 <span class="argvus-wordmark" translate="no">ARGVUS</span> 配置检查副本。如果 <code dir="auto">argvus</code> 比 <code dir="auto">argvus-ferret</code> 新，Ferret 可能会拒绝它尚不认识的设置。请同时更新两个软件包（<code dir="auto">sudo pacman -Syu</code>），或从源码构建时，在 <code dir="auto">argvus</code> 之后重新构建并安装 <code dir="auto">argvus-ferret</code>（在每个仓库中执行 <code dir="auto">make build</code> 和 <code dir="auto">make install</code>）。</li>
+</ul>
+</div><footer class="sl-flex astro-pnsvry7h"><div class="argvus-docs-footer-brand astro-pnsvry7h"><a href="/zh-cn" class="argvus-docs-brand sl-flex astro-pnsvry7h"><img class="brand-logotype astro-pnsvry7h" src="/brand/argvus-logo.svg" alt="" width="48" height="48"><img class="brand-wordmark astro-pnsvry7h" src="/brand/argvus-wordmark.svg" alt="ARGVUS" width="178" height="20"><span class="sr-only astro-pnsvry7h" translate="no"><span class="argvus-wordmark" translate="no">ARGVUS</span></span></a></div><div class="meta sl-flex astro-pnsvry7h"></div><div class="pagination-links print:hidden astro-b5raizh3" dir="ltr"><a href="/zh-cn/docs/argvus-connect/" rel="prev" class="astro-b5raizh3"><svg aria-hidden="true" class="astro-b5raizh3 astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;"><path d="M17 11H9.41l3.3-3.29a1.004 1.004 0 1 0-1.42-1.42l-5 5a1 1 0 0 0-.21.33 1 1 0 0 0 0 .76 1 1 0 0 0 .21.33l5 5a1.002 1.002 0 0 0 1.639-.325 1 1 0 0 0-.219-1.095L9.41 13H17a1 1 0 0 0 0-2Z"/></svg><span class="astro-b5raizh3">上一页<br class="astro-b5raizh3"><span class="link-title astro-b5raizh3"><span class="argvus-wordmark" translate="no">ARGVUS</span> Connect</span></span></a><a href="/zh-cn/docs/argvus-files/" rel="next" class="astro-b5raizh3"><svg aria-hidden="true" class="astro-b5raizh3 astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;"><path d="M17.92 11.62a1.001 1.001 0 0 0-.21-.33l-5-5a1.003 1.003 0 1 0-1.42 1.42l3.3 3.29H7a1 1 0 0 0 0 2h7.59l-3.3 3.29a1.002 1.002 0 0 0 .325 1.639 1 1 0 0 0 1.095-.219l5-5a1 1 0 0 0 .21-.33 1 1 0 0 0 0-.76Z"/></svg><span class="astro-b5raizh3">下一页<br class="astro-b5raizh3"><span class="link-title astro-b5raizh3"><span class="argvus-wordmark" translate="no">ARGVUS</span> Files</span></span></a></div><div class="argvus-docs-ownership astro-pnsvry7h"><a class="orbitbits-logo astro-ag4kivjz" href="https://orbitbits.com" target="_blank" rel="noopener noreferrer"><img src="/brand/orbitbits.svg" alt="OrbitBits" width="112" height="30" class="astro-ag4kivjz"></a><span dir="ltr">© 2026 <a class="orbitbits-link" href="https://orbitbits.com" target="_blank" rel="noopener noreferrer">OrbitBits</a>.</span></div></footer></div></div></main></div></div></div></div></body></html>
